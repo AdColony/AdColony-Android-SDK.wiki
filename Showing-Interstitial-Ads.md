@@ -1,0 +1,34 @@
+###Instructions###
+Once you've performed the required project setup, you can display an AdColony interstitial ad in your app in 3 easy steps:
+####Step 1: Import and Configure AdColony####
+First, make sure you have imported the AdColony library:
+```java
+import com.adcolony.ads*;
+```
+Next, in your Activity's onCreate method, call configure like so:
+```java
+AdColony.configure(this, APP_ID, ZONE_IDS);
+```
+Replace APP_ID and ZONE_IDS with your app and zone ids gathered from the [AdColony Dashboard](http://clients.adcolony.com) (please refer to "[Setting up Apps and Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones)" for help).<br><br>
+
+===
+####Step 2: Request an Interstitial Ad####
+After calling configure, create an AdColonyInterstitialListener...
+```java
+AdColonyInterstitialListener listener = new AdColonyInterstitialListener() 
+{
+    @Override
+    public void onRequestFilled( AdColonyInterstitial ad )
+    {
+        /** Use this ad object to show your ad when appropriate */
+    }
+};
+```
+
+...and request an interstitial:
+```java
+AdColony.requestInterstitial( ZONE_ID, listener );
+```
+
+===
+
