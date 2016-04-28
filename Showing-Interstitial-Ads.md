@@ -13,7 +13,7 @@ Replace APP_ID and ZONE_IDS with your app and zone ids gathered from the [AdColo
 
 ===
 ####Step 2: Request an Interstitial Ad####
-After calling configure, create an AdColonyInterstitialListener...
+After calling configure, create an AdColonyInterstitialListener:
 ```java
 AdColonyInterstitialListener listener = new AdColonyInterstitialListener() 
 {
@@ -25,10 +25,14 @@ AdColonyInterstitialListener listener = new AdColonyInterstitialListener()
 };
 ```
 
-...and request an interstitial:
+Next, request an interstitial:
 ```java
 AdColony.requestInterstitial( ZONE_ID, listener );
 ```
 
 ===
-
+####Step 3: Show the Interstitial Ad####
+Using the ad object passed back via the passed AdColonyInterstitialListener, show your ad object when appropriate:
+```java
+ad.show();
+```
