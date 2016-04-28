@@ -9,7 +9,7 @@ Next, in your Activity's onCreate method, call configure like so:
 ```java
 AdColony.configure(this, APP_ID, ZONE_IDS);
 ```
-Replace APP_ID and ZONE_IDS with your app and zone ids gathered from the [AdColony Dashboard](http://clients.adcolony.com) (please refer to "[Setting up Apps and Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones)" for help).<br><br>
+Replace APP_ID and ZONE_IDS with your app and zone ids gathered from the [AdColony Dashboard](http://clients.adcolony.com) (please refer to "[Setting up Apps and Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones)" for help).<br>
 
 ===
 ####Step 2: Request an Interstitial Ad####
