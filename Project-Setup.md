@@ -1,4 +1,4 @@
-There are a few quick steps that must be taken prior to integrating AdColony video ads into your application:
+There are a few quick steps that must be taken prior to integrating AdColony ads into your application:
 ####Step 1: Download Library####
 Todo
 
