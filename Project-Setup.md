@@ -32,3 +32,15 @@ android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
 ===
 ####Step 3: Integrate Google Play Services####
 In order to comply with [Google's developer program policies](https://play.google.com/about/developer-content-policy.html), we need to have access to advertising classes within the [Google Play Services SDK](https://developers.google.com/android/guides/setup) for advertising ID retrieval.
+
+===
+####Step 4: ProGuard Configuration####
+Add the following flags to your ProGuard configuration:<br><br>
+1. -dontwarn com.immersion.** <br>
+2. -dontnote com.immersion.** <br>
+
+If you are using Eclipse, please make note of [this setup page](https://developers.google.com/android/guides/setup#Proguard) for Google Play Services ProGuard information.
+
+===
+####Step 5: Gather Information From Your AdColony Account####
+Log in to the AdColony [Dashboard](http://clients.adcolony.com) and create an app and desired zones on the website by following the instructions provided there (please refer to "[Setting up Apps and Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones)" for help). Then retrieve your app ID and your corresponding zone IDs for integration (see [[Showing Interstitial Ads]]).
