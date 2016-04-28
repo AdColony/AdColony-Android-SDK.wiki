@@ -1,0 +1,1 @@
+There are a few quick steps that must be taken prior to integrating AdColony video ads into your application:
