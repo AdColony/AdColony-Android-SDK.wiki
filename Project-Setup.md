@@ -20,11 +20,11 @@ You can do this by pasting the following lines before the \<application...> tag:
 
 Next, copy and paste the following activity definitions within your application tag:
 ```xml
-<activity android:name="com.adcolony.ads.AdColonyOverlay"
+<activity android:name="com.adcolony.ads.AdColonyInterstitialActivity"
 android:configChanges="keyboardHidden|orientation|screenSize"
 android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
 
-<activity android:name="com.jirbo.adcolony.AdColonyFullscreen"
+<activity android:name="com.adcolony.ads.AdColonyAdViewActivity"
 android:configChanges="keyboardHidden|orientation|screenSize"
 android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
 ```
