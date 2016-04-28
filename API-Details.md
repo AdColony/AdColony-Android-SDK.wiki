@@ -1,0 +1,1 @@
+For our full details on our API, please take a look at our [Javadoc](https://dl.dropboxusercontent.com/u/46312042/3.0beta/index.html)
