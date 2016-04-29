@@ -32,7 +32,7 @@ AdColony.requestInterstitial( ZONE_ID, listener );
 
 ===
 ####Step 3: Show the Interstitial Ad####
-Using the ad object passed back via the passed AdColonyInterstitialListener, show your ad object when appropriate:
+Using the ad object passed back via the AdColonyInterstitialListener, show your ad object when appropriate:
 ```java
 ad.show();
 ```
