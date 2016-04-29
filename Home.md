@@ -5,3 +5,4 @@
 * [[API Details]]
 * [[Project Setup]]
 * [[Showing Interstitial Ads]]
+* [[Showing Rewarded Interstitial Ads]]
