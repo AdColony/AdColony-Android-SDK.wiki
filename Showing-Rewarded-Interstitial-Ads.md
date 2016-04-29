@@ -2,7 +2,7 @@
 In general, the process and API for showing a rewarded interstitial ad is the same as for our interstitial ads (see [[Showing Interstitial Ads]]). Below are any additional instructions/options for our rewarded interstitials.
 
 ===
-####Listen For Reward Events####
+####Listen For Reward Events:####
 Create and set reward listener for your app to be alerted of reward events:
 ```java
 AdColonyRewardListener listener = new AdColonyRewardListener()
@@ -18,12 +18,12 @@ AdColonyRewardListener listener = new AdColonyRewardListener()
 AdColony.setRewardListener( listener );
 ```
 ===
-####Ensure Your Zone Is V4VC Enabled####
+####Ensure Your Zone Is V4VC Enabled:####
 As shown below, ensure the zone you wish to show rewarded ads from is set to V4VC on the AdColony dashboard:
 [[assets/V4VC.png|alt=V4VC Zone]]
 
 ===
-####Rewarded Ad Options####
+####Rewarded Ad Options:####
 If you would like to use our reward confirmation/results dialogs, you can send in this information via the AdColonyAdOptions object when the ad request is made:
 ```java
 AdColonyAdOptions options = new AdColonyAdOptions()
