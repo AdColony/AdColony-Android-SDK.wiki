@@ -1,5 +1,5 @@
 ###Instructions###
-In general, the process and API for showing a rewarded interstitial ad is the same as for our interstitial ads (see [[Showing Interstitial Ads]]). Below are any additional instructions for our rewarded interstitials.
+In general, the process and API for showing a rewarded interstitial ad is the same as for our interstitial ads (see [[Showing Interstitial Ads]]). Below are any additional instructions/options for our rewarded interstitials.
 
 ===
 ####Listen For Reward Events####
