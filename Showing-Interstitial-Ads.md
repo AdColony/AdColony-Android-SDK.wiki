@@ -30,7 +30,7 @@ AdColonyInterstitialListener listener = new AdColonyInterstitialListener()
     }
 };
 ```
-Next, request an ad. This request should take place sometime before you plan on displaying the interstitial. This logic will vary from app to app, but a good starting point may be to check if you have an ad in your Activity's onResume() callback (and requesting one if not):
+Next, request an ad. This request should take place sometime before you plan on displaying the interstitial. This logic will vary from app to app, but a good starting point may be to check if you have an ad in your Activity's onResume() callback (and request one if not):
 ```java
 @Override
 protected void onResume()
