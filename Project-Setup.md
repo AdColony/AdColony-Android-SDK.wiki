@@ -38,6 +38,28 @@ dependencies {
 2. Place adcolony.jar into your project's "libs" folder.
 3. Place the armeabi and x86 folders into your project's "libs" folder.
 
+If not done automatically, you'll need to add the following to your module's build.gradle under 'dependencies':
+
+```
+dependencies {
+  compile fileTree(dir: 'libs', include: ['*.jar'])
+
+  /** Any other dependencies here */
+}
+```
+
+And the following in your module's build.gradle under 'android':
+```
+android {
+  /** Any other configurations here */
+
+  sourceSets {
+    main {
+      jniLibs.srcDirs = ['libs']
+    }
+  }
+}
+```
 ===
 ####Step 2: Edit Manifest####
 Set the following 4 permissions in your project's "AndroidManifest.xml":<br><br>
