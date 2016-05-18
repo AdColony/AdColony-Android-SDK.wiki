@@ -1,7 +1,7 @@
 There are a few quick steps that must be taken prior to integrating AdColony ads into your application:
 ####Step 1: Download Library####
 
-#####Android Studio / Gradle:#####
+#####Via Android Studio/Gradle:#####
 
 Add the following Maven configuration to your build.gradle file that contains your 'repositories' configuration:
 
@@ -33,7 +33,7 @@ dependencies {
 }
 ```
 
-#####Manual:#####
+#####Or Manually:#####
 1. Download our SDK distribution. <br>
 2. Place adcolony.jar into your project's "libs" folder.
 3. Place the armeabi and x86 folders into your project's "libs" folder.
