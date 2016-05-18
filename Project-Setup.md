@@ -1,7 +1,7 @@
 There are a few quick steps that must be taken prior to integrating AdColony ads into your application:
 ####Step 1: Download Library####
 
-#####Via Android Studio/Gradle:#####
+#####Via Gradle:#####
 
 Add the following Maven configuration to your build.gradle file that contains your 'repositories' configuration:
 
