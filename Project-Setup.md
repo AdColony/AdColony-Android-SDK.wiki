@@ -95,10 +95,17 @@ In order to comply with [Google's developer program policies](https://play.googl
 
 ===
 ####Step 4: ProGuard Configuration####
-Add the following flags to your ProGuard configuration:<br><br>
-1. -dontwarn com.immersion.** <br>
-2. -dontnote com.immersion.** <br>
+Add the following to your ProGuard configuration:<br>
+```
+# From our immersion dependency
+-dontwarn com.immersion.** <br>
+-dontnote com.immersion.** <br>
 
+# For communication with AdColony's WebView
+-keepclassmembers class * { 
+    @android.webkit.JavascriptInterface <methods>; 
+}
+```
 If you are using Eclipse, please make note of [this setup page](https://developers.google.com/android/guides/setup#Proguard) for Google Play Services ProGuard information.
 
 ===
