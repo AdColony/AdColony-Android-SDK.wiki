@@ -82,10 +82,12 @@ Next, copy and paste the following activity definitions within your application 
 ```xml
 <activity android:name="com.adcolony.ads.AdColonyInterstitialActivity"
 android:configChanges="keyboardHidden|orientation|screenSize"
+android:hardwareAccelerated="true"
 android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
 
 <activity android:name="com.adcolony.ads.AdColonyAdViewActivity"
 android:configChanges="keyboardHidden|orientation|screenSize"
+android:hardwareAccelerated="true"
 android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
 ```
 
