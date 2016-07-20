@@ -28,7 +28,7 @@ dependencies {
    * Any other dependencies your module has are placed in this dependency configuration
    */
 
-  compile 'com.adcolony:ads:3.0'
+  compile 'com.adcolony:ads:3.0.2.0'
   compile 'com.google.android.gms:play-services-ads:8.4.0'
 }
 ```
