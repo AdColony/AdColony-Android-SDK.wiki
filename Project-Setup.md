@@ -3,9 +3,12 @@ There are a few quick steps that must be taken prior to integrating AdColony ads
 
 #####Via Gradle:#####
 
-Add the following Maven configuration to your build.gradle file that contains your 'repositories' configuration:
-
+Add the following Maven configuration to your build.gradle file that contains your application's or module's 'repositories' configuration block:
 ```
+/** 
+ * Make sure you are configuring your project or module's 'repositories' configuration
+ * block and not your buildscript's 'repositories' configuration block
+ */
 repositories {
     /** The default repository for Android Studio projects */
     jcenter() 
