@@ -6,7 +6,7 @@ In order to comply with contractual requirements regarding implementation and va
 2. Ads will automatically start/pause/resume in accordance with contractual requirements. No unauthorized tactics may be used to alter this behavior.
 
 ###Instructions###
-Once you've performed the required project setup, you can display an AdColony native ad in your app in 3 easy steps:
+Once you've performed the required project setup, you can display an AdColony native ad in your app in 4 easy steps:
 ####Step 1: Import and Configure AdColony####
 First, make sure you have imported the AdColony library:
 ```java
