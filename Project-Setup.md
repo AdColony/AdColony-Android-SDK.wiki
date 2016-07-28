@@ -18,7 +18,7 @@ repositories {
       url  "https://adcolony.bintray.com/adcolony"
       credentials {
           username "adcbeta"
-          password "APIKEYGOESHERE"
+          password "80a174d9b864ca853a300823f8d3a01486849d00"
         }
     }
 ```
@@ -31,8 +31,8 @@ dependencies {
    * Any other dependencies your module has are placed in this dependency configuration
    */
 
-  compile 'com.adcolony:ads:3.0.2.0'
-  compile 'com.google.android.gms:play-services-ads:8.4.0'
+  compile 'com.adcolony:ads:3.0.2.1'
+  compile 'com.google.android.gms:play-services-ads:9.2.0'
 }
 ```
 
@@ -102,10 +102,6 @@ In order to comply with [Google's developer program policies](https://play.googl
 ####Step 4: ProGuard Configuration####
 Add the following to your ProGuard configuration:<br>
 ```
-# From our immersion dependency
--dontwarn com.immersion.** <br>
--dontnote com.immersion.** <br>
-
 # For communication with AdColony's WebView
 -keepclassmembers class * { 
     @android.webkit.JavascriptInterface <methods>; 
