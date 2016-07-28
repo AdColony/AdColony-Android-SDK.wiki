@@ -1,1 +1,1 @@
-For our full details on our API, please take a look at our [Javadoc.](https://adcolony-www-common.s3.amazonaws.com/Javadoc/index.html)
+For our full details on our API, please take a look at our [Javadoc.](https://adcolony-www-common.s3.amazonaws.com/Javadoc/3.0.2.1/index.html)
