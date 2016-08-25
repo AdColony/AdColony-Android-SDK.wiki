@@ -15,7 +15,7 @@ repositories {
 
     /** The private repository required for the AdColony 3.0 beta */
     maven {
-      url  "https://adcolony.bintray.com/adcolony"
+      url  "https://adcolony.bintray.com/AdColony"
       credentials {
           username "adcbeta"
           password "80a174d9b864ca853a300823f8d3a01486849d00"
