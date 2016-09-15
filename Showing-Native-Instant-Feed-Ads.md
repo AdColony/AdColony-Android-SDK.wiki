@@ -10,7 +10,7 @@ Once you've performed the required project setup, you can display an AdColony na
 ####Step 1: Import and Configure AdColony####
 First, make sure you have imported the AdColony library:
 ```java
-import com.adcolony.ads.*;
+import com.adcolony.sdk.*;
 ```
 Next, in your Activity's onCreate method, call configure like so:
 ```java
