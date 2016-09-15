@@ -6,4 +6,4 @@
 * [[Project Setup]]
 * [[Showing Interstitial Ads]]
 * [[Showing Rewarded Interstitial Ads]]
-* [[Showing Native Instant Feed Ads]]
+* [[Showing Native Ads]]
