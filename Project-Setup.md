@@ -31,7 +31,7 @@ dependencies {
    * Any other dependencies your module has are placed in this dependency configuration
    */
 
-  compile 'com.adcolony:ads:3.0.2.2'
+  compile 'com.adcolony:ads:3.0.3.2'
   compile 'com.google.android.gms:play-services-ads:9.2.0'
 }
 ```
@@ -39,7 +39,7 @@ dependencies {
 #####Or Manually:#####
 1. Download our SDK distribution. <br>
 2. Place adcolony.jar into your project's "libs" folder.
-3. Place the armeabi and x86 folders into your project's "libs" folder.
+3. Place the armeabi, armeabi-v7a, and x86 folders into your project's "libs" folder.
 
 Add the following to your module's build.gradle under 'dependencies':
 
@@ -85,17 +85,15 @@ Next, copy and paste the following activity definitions within your application 
 ```xml
 <activity android:name="com.adcolony.ads.AdColonyInterstitialActivity"
 android:configChanges="keyboardHidden|orientation|screenSize"
-android:hardwareAccelerated="true"
-android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
+android:hardwareAccelerated="true"/>
 
 <activity android:name="com.adcolony.ads.AdColonyAdViewActivity"
 android:configChanges="keyboardHidden|orientation|screenSize"
-android:hardwareAccelerated="true"
-android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen" />
+android:hardwareAccelerated="true"/>
 ```
 
 ===
-####Step 3: Integrate Google Play Services####
+####Step 3: Integrate Google Play Services Ads Library####
 In order to comply with [Google's developer program policies](https://play.google.com/about/developer-content-policy.html), we need to have access to advertising classes within the [Google Play Services SDK](https://developers.google.com/android/guides/setup) for advertising ID retrieval.
 
 ===
