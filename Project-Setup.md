@@ -83,11 +83,11 @@ If you wish to provide us location data via AdColonyUserMetadata, you will also 
 
 Next, copy and paste the following activity definitions within your application tag:
 ```xml
-<activity android:name="com.adcolony.ads.AdColonyInterstitialActivity"
+<activity android:name="com.adcolony.sdk.AdColonyInterstitialActivity"
 android:configChanges="keyboardHidden|orientation|screenSize"
 android:hardwareAccelerated="true"/>
 
-<activity android:name="com.adcolony.ads.AdColonyAdViewActivity"
+<activity android:name="com.adcolony.sdk.AdColonyAdViewActivity"
 android:configChanges="keyboardHidden|orientation|screenSize"
 android:hardwareAccelerated="true"/>
 ```
