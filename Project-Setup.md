@@ -79,8 +79,6 @@ You can do this by pasting the following lines before the \<application...> tag:
 <uses-permission android:name="android.permission.VIBRATE" />
 ```
 
-If you wish to provide us location data via AdColonyUserMetadata, you will also need to add the ACCESS_FINE_LOCATION permission.<br>
-
 Next, copy and paste the following activity definitions within your application tag:
 ```xml
 <activity android:name="com.adcolony.sdk.AdColonyInterstitialActivity"
