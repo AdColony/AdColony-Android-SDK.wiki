@@ -24,3 +24,23 @@ Android SDK Version: 2.5.1
 
     ```compile 'com.google.android.gms:play-services-gcm:9.0.0'```
 
+####Initialization
+All notifications and callbacks are handled from the single AdColonyPubServicesCallbacks class. We also recommend that there is a single implemented AdColonyPubServicesCallbacks class that receives all the notifications from the SDK. For example, the AdColonyPubServicesCallbacks class could be created in the project’s application ```onCreate()``` method, to make sure there is a single instance.
+
+In order to ensure that you receive all callbacks, the following code should be called before configure.
+    ```AdColonyPubServices.addListener(callbacks);```
+
+The SDK requires an Activity reference, so we recommend that the SDK configuration occurs in the ```onCreate()``` method in your Main Launcher Activity. Also, ```AdColony.configure()``` must be called before ```AdColonyPubServices.configure()```. See the example in an activity below:
+   ```java
+   public class MyActivity extends Activity{
+      private static final String APP_ID = "app-id-from-AdColony-dev-portal";
+      @Override
+      protected void onCreate(Bundle savedInstanceState) {
+         super.onCreate(savedInstanceState);
+         // Configure AdColony for Ads (must be first)
+         AdColony.configure(this, null, APP_ID, null);
+
+         // Configure AdColony for Publisher Services
+         AdColonyPubServices.configure(this, null);
+      }
+   }```
