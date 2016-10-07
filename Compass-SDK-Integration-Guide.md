@@ -5,7 +5,7 @@ This SDK integration guide covers all supported platforms. When necessary, there
 * [Stats](#Stats) - Instrument application for desired stats (used for both segmentation and automation)
 * [Messaging](#Messaging) - Native push notifications & custom in-app messaging (banners & modals)
 * [Deep Links](#Deep-Links) - Launch your application from other applications/ads and receive custom payloads
-* [VIP Ranks](#VIP-Ranks) - Retrieve VIP rank data about a user to customize their experience
+* [VIP-Ranks](#VIP-Ranks) - Retrieve VIP rank data about a user to customize their experience
 * [Rewards](#Rewards) - Grant digital rewards to users
 * [In App Purchases](#In-App-Purchases) - Notify service of In-App purchases (used to incentivize spend & monetization)
 * [User Interface](#User Interface) - Provide access to Overlay from your application
