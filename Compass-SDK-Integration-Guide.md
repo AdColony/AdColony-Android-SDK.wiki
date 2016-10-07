@@ -113,6 +113,22 @@ void endRound() {
 
 ## Messaging
 
+Compass Messaging provides a combination of Push Notifications and In-App Messaging, all of which can be customized, segmented, scheduled and triggered.
+
+Push Notifications utilize the built-in notification systems for devices to alert users of a Message even if they’re not currently using the app or device itself.
+
+In-App Banner Messages slide down from the top of the screen for a few seconds to notify users of an important information such as earning a Reward or increasing VIP Rank.
+
+In-App Modal Messages are larger displays that can vary in size, from a small box to a full screen message. Modal Messages can be utilized to announce major updates or a limited-time Event.
+
+All Compass Messages allow users to tap and be directly taken to a corresponding page within the Compass Overlay or deep linked to a specific location within the app.
+
+### Push Notifications
+
+Push messages are useful in keeping your users informed with timely and relevant content, even if your app is running in the background or inactive.
+
+#### Push Notifications Details
+
 ## Deep Links
 
 ## VIP Ranks
