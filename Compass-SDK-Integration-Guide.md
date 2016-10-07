@@ -6,7 +6,7 @@ This SDK integration guide covers all supported platforms. When necessary, there
 * [Messaging](#Messaging) - Native push notifications & custom in-app messaging (banners & modals)
 * [Deep Links](#Deep-Links) - Launch your application from other applications/ads and receive custom payloads
 * [VIPRanks](Compass-SDK-Integration-Guide#VIP-Ranks) - Retrieve VIP rank data about a user to customize their experience
-* [Rewards](./Compass-SDK-Integration-Guide#Rewards) - Grant digital rewards to users
+* [Rewards](Compass-SDK-Integration-Guide#Rewards) - Grant digital rewards to users
 * [In App Purchases](#In-App-Purchases) - Notify service of In-App purchases (used to incentivize spend & monetization)
 * [User Interface](#User Interface) - Provide access to Overlay from your application
 * [Usage Scenarios](#Usage Scenarios) - Typical integration scenarios
@@ -56,7 +56,7 @@ In the example above, the second parameter in ```AdColonyPubServices.configure()
 
 ###VIP Ranks
 
-###Rewards
+#Rewards
 
 ###In App Purchases
 
