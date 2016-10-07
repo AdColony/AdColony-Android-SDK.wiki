@@ -21,7 +21,8 @@ Select Banner Message on the right
 Create and Customize Your Message
 Select “One-Time” for the type of delivery
 Select “Activate”
-Learn more about Messages
+
+Learn more about Messages in the [[Compass SDK Integration Guide]]
 
 ### Step 5: Test the message
 
