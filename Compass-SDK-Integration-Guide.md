@@ -75,7 +75,7 @@ These methods mark the start and end of a round so that _per_round stats be be c
 #### Details
 **Methods**
 * `incrementStat`
-   Increments a stat by a specified value, the value can be positive or negative.
+Increments a stat by a specified value, the value can be positive or negative.
 
 
 ## Messaging
