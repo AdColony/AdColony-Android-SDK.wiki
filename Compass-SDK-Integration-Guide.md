@@ -21,5 +21,5 @@ Android SDK Version: 2.5.1
 ####Installation
 Follow the same instructions for AdColony.
 If using the Push Messaging Service, add the following line to the dependencies block in the app module's build.gradle file:
-> compile 'com.google.andorid.gms:play-services-gcm:9.0.0'
+    compile 'com.google.andorid.gms:play-services-gcm:9.0.0'
 
