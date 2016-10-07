@@ -83,7 +83,7 @@ These methods mark the start and end of a round so that _per_round stats be be c
 * `refreshStats`: Refreshes the local stat cache from the server.
 
 **Callbacks**
-* `onStatsRefreshed: This notification is fired after the stats have been retrieved from the server. This can happen at various times and it’s up to the client how to propagate the message to its own user interface if appropriate. It’s possible that no changes in the stats have occurred between each callback.
+* `onStatsRefreshed` : This notification is fired after the stats have been retrieved from the server. This can happen at various times and it’s up to the client how to propagate the message to its own user interface if appropriate. It’s possible that no changes in the stats have occurred between each callback.
 
 ## Messaging
 
