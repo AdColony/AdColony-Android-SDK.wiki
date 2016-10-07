@@ -109,7 +109,7 @@ void levelUp() {
 void endRound() {
    AdColonyPubServices.markEndRound();
 }
-
+```
 
 ## Messaging
 
