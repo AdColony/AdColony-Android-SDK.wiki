@@ -11,13 +11,6 @@ This SDK integration guide covers all supported platforms. When necessary, there
 * [User Interface](#user-interface) - Provide access to Overlay from your application
 * [Usage Scenarios](#usage-scenarios) - Typical integration scenarios
 
-###Version Information:
-
-Modified: September 13, 2016
-Unity Plugin Version: 2.3.1
-iOS SDK Version: 2.7.1
-Android SDK Version: 2.5.1
-
 ###Installation and Initialization
 ####Installation
 1. Follow the same instructions for AdColony.
@@ -49,6 +42,35 @@ The SDK requires an Activity reference, so we recommend that the SDK configurati
 In the example above, the second parameter in ```AdColonyPubServices.configure()``` is a map of initialization parameters. For most situations, an app just needs to pass null as this parameter, as it is handled internally during the configuration process. This parameter is only used in special situations. Also, in this example, the value of ```APP_ID``` can be obtained from the AdColony developer console.
 
 ### Stats
+
+Compass Stats can track any in-app activity and form the basic building blocks of Compass’ programs.
+
+The Compass Stats system powers the Compass Segmentation tool, which allows Messages, Achievements, and VIP Ranks to be targeted to specific user groups. By instrumenting stats within an app, Compass contains the data necessary to automatically trigger Achievements, Message notifications and other features as user action (or inaction) meets criteria set by the developer.
+
+Compass supports special suffixes for Stats to affect how the data will be treated. For example, to track the meters_traveled within a single round, instead of creating a special, “per round” stat, Compass will automatically create one based on the core developer-created stat.
+
+Compass will automatically create new Stats with the following suffixes for each developer-created stat:
+* `_per_round` - accumulates the value of the stat within a single round
+* `_days` - total days that this stat had been modified
+* `_day_streak` - total sequential days that this stats has been modified 
+
+Then, a developer would just adjust the meters_traveled stats from the Compass SDK and meters_traveled_per_round will automatically be adjusted based on the round state.
+
+Stats are locally cached and periodically sent to the server to conserve network bandwidth and power consumption. To further optimize, unless you’d like to receive an achievement notification during gameplay, we recommend updating stats at the end of a round when possible.
+
+To see a list of valid statistics or create custom statistics, please visit the Developer Portal.
+
+#### Incrementing/Decrementing Stats
+
+To encourage completing rounds in your game, you might have an achievement for firing a weapon 100 times within the month. You could track that by creating a weapon_fires stat incrementing it from the application. Incrementing is the most common approach to using stats within the service.
+
+#### Set Stats
+
+You can also set a stat directly. However, if a user is logged into the service with two separate devices, the first call will be overwritten by the second. For that reason, it’s recommended to increment if possible as they will interleave with operations from other devices.
+
+#### Round Start & Round End
+
+These methods mark the start and end of a round so that _per_round stats be be calculated properly.
 
 ### Messaging
 
