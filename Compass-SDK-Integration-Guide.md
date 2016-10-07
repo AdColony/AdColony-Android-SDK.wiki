@@ -74,8 +74,13 @@ These methods mark the start and end of a round so that _per_round stats be be c
 
 #### Details
 **Methods**
-* `incrementStat`
-Increments a stat by a specified value, the value can be positive or negative.
+* `incrementStat`: Increments a stat by a specified value, the value can be positive or negative.
+* `setStat` : Sets a stat’s value. This can be used to reset a stat’s value to zero.
+* `markStartRound` : Marks the start of a round for stat aggregation.
+* `markEndRound` : Marks the end of a round for stat aggregation.
+* `getStatValue` : Retrieves a single stat by name
+* `getStats` : Retrieves all the stats.
+* `refreshStats`: Refreshes the local stat cache from the server.
 
 
 ## Messaging
