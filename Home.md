@@ -10,3 +10,6 @@
 
 ###Compass Contents###
 * [[Compass Features]]
+* [[Compass Messaging Quick Start Guide]]
+* [[Compass VIP Quick-Start Guide]]
+* [[Compass SDK Integration Guide]]
