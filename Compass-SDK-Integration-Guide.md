@@ -43,4 +43,5 @@ The SDK requires an Activity reference, so we recommend that the SDK configurati
          // Configure AdColony for Publisher Services
          AdColonyPubServices.configure(this, null);
       }
-   }```
+   }
+```
