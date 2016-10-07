@@ -1,15 +1,15 @@
 This SDK integration guide covers all supported platforms. When necessary, there may be platform-specific sections.
 
 ###Major Features
-* [Installation and Initialization](#Installation-and-Initialization) - Initializing and configuring the AdColony SDK
-* [Stats](#Stats) - Instrument application for desired stats (used for both segmentation and automation)
-* [Messaging](#Messaging) - Native push notifications & custom in-app messaging (banners & modals)
-* [Deep Links](#Deep-Links) - Launch your application from other applications/ads and receive custom payloads
-* [VIPRanks](Compass-SDK-Integration-Guide#VIP-Ranks) - Retrieve VIP rank data about a user to customize their experience
-* [Rewards](#rewards)[2.2.x] - Grant digital rewards to users
-* [In App Purchases](#In-App-Purchases) - Notify service of In-App purchases (used to incentivize spend & monetization)
-* [User Interface](#User Interface) - Provide access to Overlay from your application
-* [Usage Scenarios](#Usage Scenarios) - Typical integration scenarios
+* [Installation and Initialization](#installation-and-initialization) - Initializing and configuring the AdColony SDK
+* [Stats](#stats) - Instrument application for desired stats (used for both segmentation and automation)
+* [Messaging](#messaging) - Native push notifications & custom in-app messaging (banners & modals)
+* [Deep Links](#deep-links) - Launch your application from other applications/ads and receive custom payloads
+* [VIP Ranks](#vip-ranks) - Retrieve VIP rank data about a user to customize their experience
+* [Rewards](#rewards) - Grant digital rewards to users
+* [In-App Purchases](#in-app-purchases) - Notify service of In-App purchases (used to incentivize spend & monetization)
+* [User Interface](#user-interface) - Provide access to Overlay from your application
+* [Usage Scenarios](#usage-scenarios) - Typical integration scenarios
 
 ###Version Information:
 
