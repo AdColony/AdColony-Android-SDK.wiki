@@ -11,7 +11,7 @@ This SDK integration guide covers all supported platforms. When necessary, there
 * [User Interface](#user-interface) - Provide access to Overlay from your application
 * [Usage Scenarios](#usage-scenarios) - Typical integration scenarios
 
-###Installation and Initialization
+##Installation and Initialization
 ####Installation
 1. Follow the same instructions for AdColony.
 2. If using the Push Messaging Service, add the following line to the dependencies block in the app module's build.gradle file:
@@ -41,7 +41,7 @@ The SDK requires an Activity reference, so we recommend that the SDK configurati
 ```
 In the example above, the second parameter in ```AdColonyPubServices.configure()``` is a map of initialization parameters. For most situations, an app just needs to pass null as this parameter, as it is handled internally during the configuration process. This parameter is only used in special situations. Also, in this example, the value of ```APP_ID``` can be obtained from the AdColony developer console.
 
-### Stats
+## Stats
 
 Compass Stats can track any in-app activity and form the basic building blocks of Compass’ programs.
 
@@ -72,16 +72,16 @@ You can also set a stat directly. However, if a user is logged into the service 
 
 These methods mark the start and end of a round so that _per_round stats be be calculated properly.
 
-### Messaging
+## Messaging
 
-### Deep Links
+## Deep Links
 
-### VIP Ranks
+## VIP Ranks
 
-### Rewards
+## Rewards
 
-### In App Purchases
+## In App Purchases
 
-### User Interface
+## User Interface
 
-### Usage Scenarios
+## Usage Scenarios
