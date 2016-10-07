@@ -45,3 +45,4 @@ The SDK requires an Activity reference, so we recommend that the SDK configurati
       }
    }
 ```
+In the example above, the second parameter in ```AdColonyPubServices.configure()``` is a map of initialization parameters. For most situations, an app just needs to pass null as this parameter, as it is handled internally during the configuration process. This parameter is only used in special situations. Also, in this example, the value of ```APP_ID``` can be obtained from the AdColony developer console.
