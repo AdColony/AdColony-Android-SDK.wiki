@@ -72,6 +72,12 @@ You can also set a stat directly. However, if a user is logged into the service 
 
 These methods mark the start and end of a round so that _per_round stats be be calculated properly.
 
+#### Details
+**Methods**
+* `incrementStat`
+   Increments a stat by a specified value, the value can be positive or negative.
+
+
 ## Messaging
 
 ## Deep Links
