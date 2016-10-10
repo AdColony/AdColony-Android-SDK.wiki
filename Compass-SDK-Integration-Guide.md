@@ -54,7 +54,7 @@ Compass supports special suffixes for Stats to affect how the data will be treat
 Compass will automatically create new Stats with the following suffixes for each developer-created stat:
 * `_per_round` - accumulates the value of the stat within a single round
 * `_days` - total days that this stat had been modified
-* `_day_streak` - total sequential days that this stats has been modified 
+* `_day_streak` - total sequential days that this stats has been modified
 
 Then, a developer would just adjust the meters_traveled stats from the Compass SDK and meters_traveled_per_round will automatically be adjusted based on the round state.
 
@@ -129,26 +129,22 @@ All Compass Messages allow users to tap and be directly taken to a corresponding
 
 Push messages are useful in keeping your users informed with timely and relevant content, even if your app is running in the background or inactive.
 
-#### Push Notifications Details
+#### Push Setup Instructions:
 
-Push Messages are useful in keeping your users informed with timely and relevant content, even if your app is running in the background or inactive.
-
-##### Push Setup Instructions:
-
-###### 1. Setup Push From Google:
+##### 1. Setup Push From Google:
 
 1. Create a Google Cloud Application via the [Google Services Wizard](https://developers.google.com/mobile/add?platform=android&cntapi=gcm&cnturl=https:%2F%2Fdevelopers.google.com%2Fcloud-messaging%2Fandroid%2Fclient&cntlbl=Continue%20Adding%20GCM%20Support&%3Fconfigured%3Dtrue)
 2. Enable _Google Cloud Messaging(GCM)_ on the Choose and Configure Services screen of the Google Services Wizard
 3. Generate and download the _google-services.json_ configuration file.
 
-###### 2. Setup Push on AdColony Compass Portal
+##### 2. Setup Push on AdColony Compass Portal
 
 1. Go to the [Google Cloud Console API Manager](https://console.cloud.google.com/) and click Credentials.
 2. Copy the value of your Server key that was generated for your Google Cloud Messaging app.
 3. In the AdColony Compass developer console go to _Settings > Message Settings_.
 4. Enter the key from step 2 into the Production Key field and click _Save Production Key_.
 
-###### 3. Enable Google Services in App:
+##### 3. Enable Google Services in App:
 
 1. Put the google-servies.json file that was generated for your GCM app, and place it in your /app folder in your project directory (or the module where your application’s source code resides).
 2. Add the following code to buildscript.dependencies in your top-level build.gradle file:
@@ -156,11 +152,11 @@ Push Messages are useful in keeping your users informed with timely and relevant
 3. In your app build.gradle file place the follow code at the root:
 `apply plugin: 'com.google.gms.google-services'`
 4. Add the following required dependencies to your app’s build.gradle file:
-```java 
+```java
 compile 'com.google.android.gms:play-services-ads:9.0.0'
 compile 'com.google.android.gms:play-services-gcm:9.0.0'
 ```
-###### 4. Configure AndroidManifest.xml
+##### 4. Configure AndroidManifest.xml
 Add the following permissions:
 ```java
 <permission android:name="your-package-name.permission.C2D_MESSAGE"
@@ -259,9 +255,9 @@ public class MainActivity extends Activity {
 
 In-app messages display on the screen for a few seconds to notify the user of an important update, tip or reward through:
 * **Banner** - A banner size notification that displays in apps
-![in-app banner message](https://pubservices.adcolony.com/assets/docs/ui_notification_toast.png)
+[[assets/compass_inapp_banner.png|alt=Compass Inapp Modal]]
 * **Modal** - A large overlay that displays in apps. This displays in the screen's center and is larger than the banner size.
-![in-app modal](https://pubservices.adcolony.com/assets/docs/ui_notification_modal.png)
+[[assets/compass_inapp_modal.png|alt=Compass Inapp Modal]]
 
 The client can optionally defer when messages appear by turning off the display of notifications. This would be useful if you would like to prohibit notifications during gameplay. It is then the developer’s responsibility to re-enable when ready. Any outstanding notifications will be shown at that time. **The default behavior of the service is to display all queued notifications immediately.**
 
@@ -353,7 +349,7 @@ This is the current information exposed within the PubServices `VIPInformation` 
 * `RankLevel`: VIP rank level
 * `NextRankLevel`:Next VIP rank level
 * `BonusPerCurrencyLocaleUnit`: Total amount of in-game currency to grant per currency locale unit. This value should only be used for non-in-game currency IAP items, i.e. non-consumables or consumable objects. The mapping of in-game currency to currency unit is set from the AdColony Developer Portal.
-  * For example, if an IAP item is described 
+  * For example, if an IAP item is described
     * Price: $0.99 USD
     * bonusPerCurrencyLocaleUnit: 0.15
     * The developer sets a ratio of 1000 coins per USD, when a user purchases this product, they would receive a currency bonus of: `1000 * 0.99USD * 0.15 = 149 (148.5 rounded up)`
@@ -657,4 +653,3 @@ See [Rewards section](#rewards) for details.
 
 ### Freeing up Resources while in the Overlay
 The app will be sent events when the Overlay is opened or closed. These events should be used to pause or resume any resource-intensive background activity (or duck any ongoing audio), as the Overlay will occupy the majority of the screen real estate when open.
-
