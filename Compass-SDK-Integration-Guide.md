@@ -154,7 +154,7 @@ Push Messages are useful in keeping your users informed with timely and relevant
 3. In your app build.gradle file place the follow code at the root:
 `apply plugin: 'com.google.gms.google-services'`
 4. Add the following required dependencies to your app’s build.gradle file:
-  ```java 
+```java 
 compile 'com.google.android.gms:play-services-ads:9.0.0'
 compile 'com.google.android.gms:play-services-gcm:9.0.0'
 ```
