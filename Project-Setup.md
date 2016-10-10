@@ -13,13 +13,9 @@ repositories {
     /** The default repository for Android Studio projects */
     jcenter() 
 
-    /** The private repository required for the AdColony 3.0 beta */
+    /** The repository required for AdColony 3.0 and above */
     maven {
-      url  "https://adcolony.bintray.com/AdColony"
-      credentials {
-          username "adcbeta"
-          password "80a174d9b864ca853a300823f8d3a01486849d00"
-        }
+      url  "https://adcolony.bintray.com/AdColony"      
     }
 ```
 
@@ -31,7 +27,7 @@ dependencies {
    * Any other dependencies your module has are placed in this dependency configuration
    */
 
-  compile 'com.adcolony:ads:3.0.3.2'
+  compile 'com.adcolony:sdk:3.0.4'
   compile 'com.google.android.gms:play-services-ads:9.4.0'
   compile 'com.android.support:support-annotations:24.2.0'
 }
