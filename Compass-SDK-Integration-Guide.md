@@ -257,8 +257,9 @@ public class MainActivity extends Activity {
 
 In-app messages display on the screen for a few seconds to notify the user of an important update, tip or reward through:
 * **Banner** - A banner size notification that displays in apps
-![banner](https://pubservices-staging.adcolony.com/assets/docs/ui_notification_toast.png)
+![in-app banner message](https://pubservices.adcolony.com/assets/docs/ui_notification_toast.png)
 * **Modal** - A large overlay that displays in apps. This displays in the screen's center and is larger than the banner size.
+![in-app modal](https://pubservices.adcolony.com/assets/docs/ui_notification_modal.png)
 
 ## Deep Links
 
