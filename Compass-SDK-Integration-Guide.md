@@ -30,7 +30,7 @@ The SDK requires an Activity reference, so we recommend that the SDK configurati
    ```java
    public class MyApplication extends Application {
      private AdColonyPubServicesCallbacks callbacks = new AdColonyPubServicesCallbacks() {
-       //TODO: Implement the methods that you would like to receive callbacks about.
+       //TODO: Implement the methods that you would like to receive notifications about.
      }
      @Override
      public void onCreate() {
@@ -126,7 +126,7 @@ void endRound() {
 
 ## Messaging
 
-Compass Messaging provides a combination of Push Notifications and In-App Messaging, all of which can be customized, segmented, scheduled and triggered.
+Compass Messaging provides a combination of Push Notifications and In-App Messaging, all of which can be customized, segmented, scheduled, and triggered.
 
 Push Notifications utilize the built-in notification systems for devices to alert users of a Message even if they’re not currently using the app or device itself.
 
@@ -157,7 +157,7 @@ Push messages are useful in keeping your users informed with timely and relevant
 
 ##### 3. Enable Google Services in App:
 
-1. Put the google-servies.json file that was generated for your GCM app, and place it in your /app folder in your project directory (or the module where your application’s source code resides).
+1. Put the google-services.json file that was generated for your GCM app, and place it in your /app folder in your project directory (or the module where your application’s source code resides).
 2. Add the following code to buildscript.dependencies in your top-level build.gradle file:
   `classpath 'com.google.gms:google-services:3.0.0'`
 3. In your app build.gradle file place the follow code at the root:
@@ -339,9 +339,9 @@ public class MainActivity extends Activity {
 ```
 
 ## VIP Ranks
-Developers can segment, target and reward users based on loyalty status called VIP Rank. Users earn VIP Rank based on developer-defined criteria, such as completing Achievements, making In-App Purchases, launching the app for consecutive days, or other custom stats within the app. VIP Rank can grant users with exclusive app content, such as Achievements and Rewards, along with bonus in-app currency granted alongside each purchase.
+Developers can segment, target, and reward users based on loyalty status called VIP Rank. Users earn VIP Rank based on developer-defined criteria, such as completing Achievements, making In-App Purchases, launching the app for consecutive days, or other custom stats within the app. VIP Rank can grant users with exclusive app content, such as Achievements and Rewards, along with bonus in-app currency granted alongside each purchase.
 
-VIP Ranks exist as part of a broader VIP System that both keeps users engaged and categorizes their level of engagement. Generally speaking, the higher a user’s rank, the more frequently and intensely they utilize the app and the more they spend.
+VIP Ranks exist as part of a broader VIP System that keeps users both engaged and categorizes their level of engagement. Generally speaking, the higher a user’s rank, the more frequently and intensely they utilize the app and the more they spend.
 
 Developers are able to set currency bonuses for users within each VIP Rank. For example, Compass can be configured to reward users with high VIP Ranks to receive a 100% currency bonus for every In-App Purchase (IAP). In this example, for every $1 a user spends on IAP, Compass grants an additional in-app currency bonus also worth $1.
 
@@ -394,7 +394,7 @@ Rewards are granted in two fundamental ways, activity and spend. This section de
 
 **Digital items** are products available for redemption through the service and redeemed much like IAP items within an application. The service handles the redemption state so the developer doesn’t have to track that.
 
-Digital redemption should be treated like a standard in-app purchases. When an item is redeemed, typically from the Overlay, `onGrantDigitalProductItem` will be called. The digital item should be granted to the user. The Overlay will show a redemption message to the user after granting a digital item. If the developer wants to close the Overlay to present a custom message to the user, call `loseOverlay` before the `onGrantDigitalProductItem` delegate completes.
+Digital redemption should be treated like a standard in-app purchases. When an item is redeemed, typically from the Overlay, `onGrantDigitalProductItem` will be called. The digital item should be granted to the user. The Overlay will show a redemption message to the user after granting a digital item. If the developer wants to close the Overlay to present a custom message to the user, call `closeOverlay` before the `onGrantDigitalProductItem` delegate completes.
 
 It’s up to the developer to ensure the application supports the same digital items as what has been setup on the Developer Portal.
 
@@ -647,7 +647,7 @@ Compass also provides a method to retrieve and display a badge count within the 
 ### Showing the Overlay
 The Overlay is the main interface of the user’s VIP achievements and rewards for the application.
 
-![overlay](https://pubservices.adcolony.com/assets/docs/ui_overlay2.png)
+[[assets/compass_overlay.png|alt=Compass Overlay]]
 
 The user should be able to access the Overlay from within your game. Our recommendation is to include a button somewhere within your existing storefront mentioning ‘VIP’ or ‘Rewards’.
 
