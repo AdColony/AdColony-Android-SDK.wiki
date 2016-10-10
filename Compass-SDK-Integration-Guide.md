@@ -253,6 +253,13 @@ public class MainActivity extends Activity {
 }
 ```
 
+### In-App Messages
+
+In-app messages display on the screen for a few seconds to notify the user of an important update, tip or reward through:
+* **Banner** - A banner size notification that displays in apps
+
+* **Modal** - A large overlay that displays in apps. This displays in the screen's center and is larger than the banner size.
+
 ## Deep Links
 
 ## VIP Ranks
