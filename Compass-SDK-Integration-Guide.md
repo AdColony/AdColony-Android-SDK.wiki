@@ -265,7 +265,7 @@ The client can optionally defer when messages appear by turning off the display 
 
 #### Methods
 * `setNotificationsAllowed`
-Sets which notificaitons are allowed from the service. This only applies to in-app messages, not push messages.
+Sets which notificattions are allowed from the service. This only applies to in-app messages, not push messages.
 
 #### Example
 ```java
@@ -282,6 +282,52 @@ private void updateNotificationsAllowed() {
 ```
 
 ## Deep Links
+Deep Links allow an app or specific content within an app to load when users interact with a Compass Message.
+
+The Compass section of the AdColony Dashboard generates a custom scheme that developers register as a supported scheme within an app.
+
+Compass supports several built-in functions that will be executed by apps, such as opening an external URL or opening a specific Achievement page within the Compass Overlay. Developers may also use Deep Links to pass custom app commands, either within Messages or outside of the app. The SDK parses the URI and informs the app of a Deep Link with the query string parsed into a key-value map.
+
+What the application does with the deeplink is completely up to the developer. The Compass service facilitates a mechanism to pass these commands via push or in-app messaging.
+
+### Setup
+Retrieve the Deep Link scheme for your app from the AdColony Developer Portal under Settings > Message Settings > Deep Link Scheme (excluding "://"). This will be “your-scheme” in the code snippet blow.
+
+If you haven’t added the MessagingLaunchActivity yet, add the following activity to your AndroidManifest.xml:
+```java
+<activity android:name="com.adcolony.sdk.MessagingLaunchActivity">
+    <intent-filter>
+        <data android:scheme="your-scheme" />
+        <action android:name="android.intent.action.VIEW" />
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+    </intent-filter>
+</activity>
+```
+If you have already added the MessagingLaunchActivity to your AndroidManifest.xml, simply add the intent filter under that activity in order to handle deep links.
+
+### Callbacks
+* `onOpenUrl`
+This callback method is called when the SDK receives a deep link. The first parameter is the URI that was used to open the application, the second parameters is a map of the query parameters passed in the deep-link, and the third parameter is a boolean that indicates whether or not the URI was from AdColony.
+
+### Example
+```java
+public class MainActivity extends Activity {
+   @Override
+   protected void onCreate(Bundle savedInstanceState) {
+      super.onCreate(savedInstanceState);
+      AdColonyPubServicesCallbacks listener = new AdColonyPubServicesCallbacks() {
+         // implement any other methods that you require the callbacks for
+         @Override
+         public void onOpenUrl(Uri uri, Map<String, String> queryParams, boolean isAdColonyUri) {
+             ...
+         }
+      };
+      AdColonyPubServices.addListener(listener);
+      // configure AdColony and setup the rest of the activity.
+   }
+}
+```
 
 ## VIP Ranks
 
