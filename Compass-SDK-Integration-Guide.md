@@ -165,6 +165,44 @@ Add the following permissions:
             android:protectionLevel="signature"/>
 <uses-permission android:name="your-package-name.c2dm.permission.C2D_MESSAGE"/>
 ```
+Include the following under the application element. Note: "your-package-name" is the name of your application package:
+```java
+<meta-data android:name="com.google.android.gms.version"
+           android:value="@integer/google_play_services_version"/>
+
+<receiver android:name="com.google.android.gms.gcm.GcmReceiver"
+          android:exported="true"
+          android:permission="com.google.android.c2dm.permission.SEND" >
+    <intent-filter>
+        <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+        <category android:name="your-package-name" />
+    </intent-filter>
+</receiver>
+<service
+    android:name="com.adcolony.sdk.AdColonyPubServicesPushGcmListenerService"
+    android:exported="false" >
+    <intent-filter>
+        <action android:name="com.google.android.c2dm.intent.RECEIVE" />
+    </intent-filter>
+</service>
+<service
+    android:name="com.adcolony.sdk.AdColonyPubServicesPushRegIdListenerService"
+    android:exported="false">
+    <intent-filter>
+        <action android:name="com.google.android.gms.iid.InstanceID" />
+    </intent-filter>
+</service>
+<service
+    android:name="com.adcolony.sdk.AdColonyPubServicesPushRegIdIntentService"
+    android:exported="false">
+</service>
+<activity android:name="com.adcolony.sdk.MessagingLaunchActivity">
+    <intent-filter>
+        <action android:name="com.adcolony.sdk.MessagingLaunchActivity.PUSH_ACTION" />
+        <category android:name="android.intent.category.DEFAULT" />
+    </intent-filter>
+</activity>
+```
 
 #### Methods
 
