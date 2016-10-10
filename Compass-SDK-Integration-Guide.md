@@ -265,7 +265,7 @@ The client can optionally defer when messages appear by turning off the display 
 
 #### Methods
 * `setNotificationsAllowed`
-Sets which notificattions are allowed from the service. This only applies to in-app messages, not push messages.
+Sets which notifications are allowed from the service. This only applies to in-app messages, not push messages.
 
 #### Example
 ```java
@@ -320,7 +320,7 @@ public class MainActivity extends Activity {
          // implement any other methods that you require the callbacks for
          @Override
          public void onOpenUrl(Uri uri, Map<String, String> queryParams, boolean isAdColonyUri) {
-             ...
+             // TODO: handle the uri in your app
          }
       };
       AdColonyPubServices.addListener(listener);
