@@ -4,6 +4,8 @@ This SDK integration guide covers all supported platforms. When necessary, there
 * [Installation and Initialization](#installation-and-initialization) - Initializing and configuring the AdColony SDK
 * [Stats](#stats) - Instrument application for desired stats (used for both segmentation and automation)
 * [Messaging](#messaging) - Native push notifications & custom in-app messaging (banners & modals)
+  * [Push Notifications](#push-notifications)
+  * [In-App Messages](#in---app-messages)
 * [Deep Links](#deep-links) - Launch your application from other applications/ads and receive custom payloads
 * [VIP Ranks](#vip-ranks) - Retrieve VIP rank data about a user to customize their experience
 * [Rewards](#rewards) - Grant digital rewards to users
