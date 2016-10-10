@@ -211,8 +211,47 @@ Enables the application for push notifications. This starts the process of retri
 This disables the application from receiving AdColony push notifications.
 
 #### Callbacks
+* `onPushNotificationReceived`
+AdColonyPubServicesCallbacks.onPushNotificationReceived is called when the SDK receives a push notification. The parameter pushNotification is an object that contains all the data for the received push notification.
+* `onPushRegistrationSuccess`
+This method is called when the SDK successfully registers the app with the GCM Service and obtains a push token. The push token is passed as the parameter to this callback.
+
+* `onPushRegistrationFailure`
+This method is called when the SDK fails to register the app with the GCM service. The parameter, exception, is the exception that causes the push registration to fail.
 
 #### Example
+```java
+public class MainActivity extends Activity {
+   @Override
+   protected void onCreate(Bundle savedInstanceState) {
+      super.onCreate(savedInstanceState);
+      // any other necessary setup in onCreate of the Activity
+      // callbacks example:
+      AdColonyPubServicesCallbacks listener = new AdColonyPubServicesCallbacks() {
+         @Override
+         public void onPushRegistrationSuccess(String pushToken) {
+            Log.d("MainActivity", "Push Registration Successful. Token="+pushToken);
+         }
+
+         @Override
+         public void onPushRegistrationFailure(Exception exception) {
+            Log.e("MainActivity", "Error during push registration: "+exception);
+         }
+
+         @Override
+         public void onPushNotificationReceived(
+                                 AdColonyPubServicesPushNotification pushNotification) {
+            Log.d("MainActivity", "Push notification: "+pushNotification.toString());
+         }
+      };
+      AdColonyPubServices.addListener(listener);
+      // register for Push Notifications
+      // The first parameter = null will use R.string.gcm_defaultSenderId value generated
+      // from the google-services.json file to register for Push Notifications
+      AdColonyPubServices.registerForPushNotifications(null);
+   }
+}
+```
 
 ## Deep Links
 
