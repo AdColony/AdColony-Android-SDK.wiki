@@ -150,9 +150,11 @@ Push Messages are useful in keeping your users informed with timely and relevant
 
 1. Put the google-servies.json file that was generated for your GCM app, and place it in your /app folder in your project directory (or the module where your application’s source code resides).
 2. Add the following code to buildscript.dependencies in your top-level build.gradle file:
-`classpath 'com.google.gms:google-services:3.0.0'`
+```java
+classpath 'com.google.gms:google-services:3.0.0'```
 3. In your app build.gradle file place the follow code at the root:
-`apply plugin: 'com.google.gms.google-services'`
+```java
+apply plugin: 'com.google.gms.google-services'```
 4. Add the following required dependencies to your app’s build.gradle file:
 ```java
 compile 'com.google.android.gms:play-services-ads:9.0.0'
