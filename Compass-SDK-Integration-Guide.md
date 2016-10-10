@@ -330,6 +330,39 @@ public class MainActivity extends Activity {
 ```
 
 ## VIP Ranks
+Developers can segment, target and reward users based on loyalty status called VIP Rank. Users earn VIP Rank based on developer-defined criteria, such as completing Achievements, making In-App Purchases, launching the app for consecutive days, or other custom stats within the app. VIP Rank can grant users with exclusive app content, such as Achievements and Rewards, along with bonus in-app currency granted alongside each purchase.
+
+VIP Ranks exist as part of a broader VIP System that both keeps users engaged and categorizes their level of engagement. Generally speaking, the higher a user’s rank, the more frequently and intensely they utilize the app and the more they spend.
+
+Developers are able to set currency bonuses for users within each VIP Rank. For example, Compass can be configured to reward users with high VIP Ranks to receive a 100% currency bonus for every In-App Purchase (IAP). In this example, for every $1 a user spends on IAP, Compass grants an additional in-app currency bonus also worth $1.
+
+Developers can also provide Rewards for users that attain new VIP Ranks. These Rewards can be any item configured in the Compass section of the AdColony Dashboard, such as in-app consumable or non-consumable items and in-app currency. These incentives encourage players to strive toward the next VIP Rank via spend or app usage.
+
+VIP Ranks are best classified based on user activity and spend. Because IAP conversion is traditionally limited to a small percentage of users, it is best to require IAP as the criteria for the highest VIP Ranks, which should also offer the best Rewards and Purchase Bonuses.
+
+### User VIP Information
+A developer can retrieve information about a user for customizing their experience and determine how to market certain features. This data is based on a user’s spend and activity levels.
+
+For example, developers can display a user’s VIP rank progress and bonus information before a purchase to incentivize IAP.
+
+This is the current information exposed within the PubServices `VIPInformation` data structure:
+* `RankName`: VIP rank name
+* `NextRankName`: Next VIP rank name
+* `RankLevel`: VIP rank level
+* `NextRankLevel`:Next VIP rank level
+* `BonusPerCurrencyLocaleUnit`: Total amount of in-game currency to grant per currency locale unit. This value should only be used for non-in-game currency IAP items, i.e. non-consumables or consumable objects. The mapping of in-game currency to currency unit is set from the AdColony Developer Portal.
+  * For example, if an IAP item is described 
+    * Price: $0.99 USD
+    * bonusPerCurrencyLocaleUnit: 0.15
+    * The developer sets a ratio of 1000 coins per USD, when a user purchases this product, they would receive a currency bonus of: `1000 * 0.99USD * 0.15 = 149 (148.5 rounded up)`
+  * Bonus percentages may vary for each VIP rank. This is how the inGameCurrencyBonus is calculated for the OnInAppPurchaseReward event.
+
+* `NextBonusPerCurrencyLocaleUnit`: Next VIP rank BonusPerCurrencyLocaleUnit
+* `BonusPerProductUnit`: This is how the inGameCurrencyBonus is calculated for the OnInAppPurchaseReward event.
+* `NextBonusPerProductUnit`: Next VIP rank BonusPerProductUnit
+* `RankPercentProgress`: Percent progress to next rank. Max rank, 1.0.
+* `TotalAchievementCount`: Number of achievements visible within the overlay, completed and uncompleted.
+* `PendingAchievementRedemptionCount`: Raw data exposed for developer use for fields not yet strongly typed.
 
 ## Rewards
 
