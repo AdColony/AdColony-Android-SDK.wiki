@@ -45,16 +45,18 @@ Using the ad view object passed back via the AdColonyNativeAdViewListener, const
 ```java
 /**
 * Use the native ad object to retrieve and display any metadata that you wish to add to your native placement:
-* ad.getAdvertiserName()
-* ad.getDescription()
-* ad.getTitle()
-* ad.getIcon()
-* ad.getEngagementButton()
+* ad.getAdvertiserName() - required
+* ad.getEngagementButton() - required, given that one is available.
+* ad.getDescription() - optional 
+* ad.getTitle() - optional 
+* ad.getIcon() - optional
 */
 
 /** Add the actual ad object which represents the actual ad container */
 native_ad_layout.addView( ad, layout_params );
 ```
+Please ensure that your ad placement includes some text (and an optional image) indicating that the content is paid/sponsored by the advertiser.
+
 ===
 ####Step 4: Destroy Your Native Ad View Object####
 Once removed from your layout, destroy the native ad view object so that we can release all associated resources.
