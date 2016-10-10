@@ -7,8 +7,7 @@
 * [[Showing Interstitial Ads]]
 * [[Showing Rewarded Interstitial Ads]]
 * [[Showing Native Ads]]
-* Compass
-  * [[Compass Features]]
-  * [[Compass Messaging Quick Start Guide]]
-  * [[Compass VIP Quick-Start Guide]]
-  * [[Compass SDK Integration Guide]]
+* [[Compass Features]]
+* [[Compass Messaging Quick Start Guide]]
+* [[Compass VIP Quick-Start Guide]]
+* [[Compass SDK Integration Guide]]
