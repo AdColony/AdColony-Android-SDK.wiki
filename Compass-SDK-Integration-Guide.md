@@ -364,7 +364,41 @@ This is the current information exposed within the PubServices `VIPInformation` 
 * `TotalAchievementCount`: Number of achievements visible within the overlay, completed and uncompleted.
 * `PendingAchievementRedemptionCount`: Raw data exposed for developer use for fields not yet strongly typed.
 
+#### Methods
+* `getVipInformation`: Returns the latest AdColonyPubServicesVIPInformation data. This data might change after significant events such as IAP purchases or achievement/event completions. It is best to query for the latest data before presenting it to the user. This is a synchronous call to retrieve cached information from the service.
+
+#### Callbacks
+* `onVIPInformationChanged`: This delegate method is called after the user’s VIP information has been changed. This can happen at any time and it’s up to the client how to propagate the message to its own user interface if appropriate.
+
+#### Example
+```java
+AdColonyPubServicesVIPInformation vipInfo = AdColonyPubServices.getVIPInformation();
+float rankProgress = vipInfo.rankProgress;
+```
+
 ## Rewards
+Compass allows developers to leverage existing in-app economies and items to provide highly desirable Rewards, such as in-app currency and items, to users of all levels.
+
+After setting up digital currency and items within the Compass Rewards section of the AdColony Dashboard, developers can then assign any of these Rewards to an Achievement or VIP Rank.
+
+Rewards are granted in two fundamental ways, activity and spend. This section deals with activity-based rewards, for spend-based rewards see the [In-App Purchases](#in-app-purchases) page.
+
+**Digital items** are products available for redemption through the service and redeemed much like IAP items within an application. The service handles the redemption state so the developer doesn’t have to track that.
+
+Digital redemption should be treated like a standard in-app purchases. When an item is redeemed, typically from the Overlay, `onGrantDigitalProductItem` will be called. The digital item should be granted to the user. The Overlay will show a redemption message to the user after granting a digital item. If the developer wants to close the Overlay to present a custom message to the user, call `loseOverlay` before the `onGrantDigitalProductItem` delegate completes.
+
+It’s up to the developer to ensure the application supports the same digital items as what has been setup on the Developer Portal.
+
+### Callbacks
+* `onGrantDigitalProductItem`: This notification will be fired to inform the client that it can now grant the digital item to the user. The parameter, digitalItem, is the `AdColonyPubServicesDigitalItem` to be granted.
+
+### Example
+```java
+@Override
+public void onGrantDigitalProductItem(AdColonyPubServicesDigitalItem digitalItem) {
+    // Grant the item, make sure to pay attention to the quantity
+}
+```
 
 ## In App Purchases
 To increase monetization from your application’s IAP products, the service will give credit to the user based on their IAP purchases. This credit will be applied to the user in multiple forms, but it is important that each IAP purchase is sent to the service for proper accounting. The service will use secure backend server-to-server calls for all platforms to ensure the user cannot spoof IAP and gain credit.
