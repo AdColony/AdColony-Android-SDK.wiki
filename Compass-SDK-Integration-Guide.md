@@ -562,10 +562,30 @@ To use achievements:
     * See [UI section](#user-interface) for details.
 
 ### Implementing a Badge Counter for Outstanding Redemptions Available
+Compass also provides a method to retrieve and display a badge count within the app to denote Achievements completed and rewards available for users to claim.
+* Register for the OnVIPInformationChanged event
+  * See [VIP Ranks](#vip-ranks) for details
+* Get the current user’s VIP information, via GetVIPInformation
+* Use the PendingAchievementRedemptionCount field to represent rewards available for redemption from achievements.
 
 ### Showing the Overlay
+The Overlay is the main interface of the user’s VIP achievements and rewards for the application.
+
+![overlay](https://pubservices.adcolony.com/assets/docs/ui_overlay2.png)
+
+The user should be able to access the Overlay from within your game. Our recommendation is to include a button somewhere within your existing storefront mentioning ‘VIP’ or ‘Rewards’.
+
+Please note the button must adhere to appropriate service availability events. In this way, the server can control visibility/access within the app.
+
+See [UI section](#user-interface) for details.
 
 ### Giving Feedback to Users After Digital Redemption
+When redeeming a digital item from the Overlay. An internal message will be presented to the user. If the developer wants to close the Overlay to present a custom message to the user, call `closeOverlay` during the `onGrantDigitalProductItem` callback.
+
+After receiving some in-app notifications, digital rewards may also be granted to the user. In these cases, the Compass SDK will show the item redeemed, but showing an in-game message to match your UX may also be appropriate.
+
+See [Rewards section](#rewards) for details.
 
 ### Freeing up Resources while in the Overlay
+The app will be sent events when the Overlay is opened or closed. These events should be used to pause or resume any resource-intensive background activity (or duck any ongoing audio), as the Overlay will occupy the majority of the screen real estate when open.
 
