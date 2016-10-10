@@ -555,9 +555,9 @@ To use achievements:
   * Initialize the AdColony with PubServices SDK.
     * See Initialization section for details.
   * Instrument the application for your stat, via `IncrementStat` or `SetStat`.
-    * See [Stats section](#stats)section for details.
+    * See [Stats section](#stats) for details.
   * Handle granting the reward, via `OnGrantDigitalProductItem`.
-    * See [Reward Section](#rewards)Rewards section for details.
+    * See [Reward Section](#rewards) for details.
   * The application should have a button for the user to access the overlay and see available achievements and redeem rewards. This button should respond to service availability messages sent from the SDK.
     * See [UI section](#user-interface) for details.
 
