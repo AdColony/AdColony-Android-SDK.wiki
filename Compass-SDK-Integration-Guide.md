@@ -1,4 +1,4 @@
-This SDK integration guide covers all supported platforms. When necessary, there may be platform-specific sections.
+This SDK integration guide covers all features offered via Compass.
 
 ###Major Features
 * [Installation and Initialization](#installation-and-initialization) - Initializing and configuring the AdColony SDK
@@ -26,8 +26,19 @@ All notifications and callbacks are handled from the single AdColonyPubServicesC
 In order to ensure that you receive all callbacks, the following code should be called before configure.
     ```AdColonyPubServices.addListener(callbacks);```
 
-The SDK requires an Activity reference, so we recommend that the SDK configuration occurs in the ```onCreate()``` method in your Main Launcher Activity. Also, ```AdColony.configure()``` must be called before ```AdColonyPubServices.configure()```. See the example in an activity below:
+The SDK requires an Activity reference, so we recommend that the SDK configuration occurs in the ```onCreate()``` method in your Main Launcher Activity. Also, ```AdColony.configure()``` must be called before ```AdColonyPubServices.configure()```. See the example below:
    ```java
+   public class MyApplication extends Application {
+     private AdColonyPubServicesCallbacks callbacks = new AdColonyPubServicesCallbacks() {
+       //TODO: Implement the methods that you would like to receive callbacks about.
+     }
+     @Override
+     public void onCreate() {
+       super.onCreate();
+       AdColonyPubServices.addListener(callbacks);
+     }
+   }
+
    public class MyActivity extends Activity{
       private static final String APP_ID = "app-id-from-AdColony-dev-portal";
       @Override
