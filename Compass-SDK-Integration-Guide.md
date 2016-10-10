@@ -334,6 +334,29 @@ public class MainActivity extends Activity {
 ## Rewards
 
 ## In App Purchases
+To increase monetization from your application’s IAP products, the service will give credit to the user based on their IAP purchases. This credit will be applied to the user in multiple forms, but it is important that each IAP purchase is sent to the service for proper accounting. The service will use secure backend server-to-server calls for all platforms to ensure the user cannot spoof IAP and gain credit.
+
+### Granting In-App Purchase Rewards
+Users get a percentage of in-game currency back for each of their purchases. There are two ways an award could be handled:
+1. A percentage based on the price of the purchase
+2. A percentage of the in-game currency of the purchase
+
+If the IAP product is not an in-game currency pack, the user will receive an award based on the price of the purchase. Send 0 for `inGameCurrencyQuantityForProduct` in the following method.
+
+If the IAP product is an in-game currency pack, the user will receive an award as a percentage of the currency pack quantity. This allows the user to receive a commensurate amount back even when developers offer currency packs at a non-linear scale. Send the amount of in-game currency within the product for `inGameCurrencyQuantityForProduct`.
+
+### Methods
+* `grantRewardFromInAppPurchaseUse`: This method is used to grant a reward from the given IAP receipt. This receipt will be validated from a server. If the receipt has already been used or is invalid, no reward will be given. See `onInAppPurchaseRewardSuccess`.
+* _receipt_ - is the JSON receipt returned from the Google Play purchase object
+* _signature_ - is the signature from the Google Play purchase
+* _locale_ - result within getSkuDetails() for purchase
+* _priceMicro_ - result within getSkuDetails() for purchase
+* _inGameCurrencyQuantityForProduct_ - is an integer value representing the in-game value of the product. If the product is in-game currency, pass in the amount of currency granted. This will be used to give the users a percentage of this currency back as a bonus based on their VIP status. Passing 0 will cause any in-game currency reward to be based on the price of the item.
+
+### Example
+
+### IAB-Helper Example
+
 
 ## User Interface
 
