@@ -146,22 +146,16 @@ Push Messages are useful in keeping your users informed with timely and relevant
 3. In the AdColony Compass developer console go to _Settings > Message Settings_.
 4. Enter the key from step 2 into the Production Key field and click _Save Production Key_.
 
-###### 3. Enabled Google Services in App:
+###### 3. Enable Google Services in App:
 
 1. Put the google-servies.json file that was generated for your GCM app, and place it in your /app folder in your project directory (or the module where your application’s source code resides).
 2. Add the following code to buildscript.dependencies in your top-level build.gradle file:
-```java
-classpath 'com.google.gms:google-services:3.0.0'
-```
+  `classpath 'com.google.gms:google-services:3.0.0'`
 3. In your app build.gradle file place the follow code at the root:
-```java
-apply plugin: 'com.google.gms.google-services'
-```
+  `apply plugin: 'com.google.gms.google-services'`
 4. Add the following required dependencies to your app’s build.gradle file:
-```java
-compile 'com.google.android.gms:play-services-ads:9.0.0'
-compile 'com.google.android.gms:play-services-gcm:9.0.0'
-```
+  `compile 'com.google.android.gms:play-services-ads:9.0.0'`
+  `compile 'com.google.android.gms:play-services-gcm:9.0.0'`
 
 ###### 4. Configure AndroidManifest.xml
 
