@@ -158,8 +158,13 @@ Push Messages are useful in keeping your users informed with timely and relevant
 compile 'com.google.android.gms:play-services-ads:9.0.0'
 compile 'com.google.android.gms:play-services-gcm:9.0.0'
 ```
-
 ###### 4. Configure AndroidManifest.xml
+Add the following permissions:
+```java
+<permission android:name="your-package-name.permission.C2D_MESSAGE"
+            android:protectionLevel="signature"/>
+<uses-permission android:name="your-package-name.c2dm.permission.C2D_MESSAGE"/>
+```
 
 #### Methods
 
