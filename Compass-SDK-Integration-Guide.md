@@ -129,6 +129,44 @@ Push messages are useful in keeping your users informed with timely and relevant
 
 #### Push Notifications Details
 
+Push Messages are useful in keeping your users informed with timely and relevant content, even if your app is running in the background or inactive.
+
+##### Push Setup Instructions:
+
+###### 1. Setup Push From Google:
+
+1. Create a Google Cloud Application via the [Google Services Wizard](https://developers.google.com/mobile/add?platform=android&cntapi=gcm&cnturl=https:%2F%2Fdevelopers.google.com%2Fcloud-messaging%2Fandroid%2Fclient&cntlbl=Continue%20Adding%20GCM%20Support&%3Fconfigured%3Dtrue)
+2. Enable _Google Cloud Messaging(GCM)_ on the Choose and Configure Services screen of the Google Services Wizard
+3. Generate and download the _google-services.json_ configuration file.
+
+###### 2. Setup Push on AdColony Compass Portal
+
+1. Go to the [Google Cloud Console API Manager](https://console.cloud.google.com/) and click Credentials.
+2. Copy the value of your Server key that was generated for your Google Cloud Messaging app.
+3. In the AdColony Compass developer console go to _Settings > Message Settings_.
+4. Enter the key from step 2 into the Production Key field and click _Save Production Key_.
+
+###### 3. Enabled Google Services in App:
+
+1. Put the google-servies.json file that was generated for your GCM app, and place it in your /app folder in your project directory (or the module where your application’s source code resides).
+2. Add the following code to buildscript.dependencies in your top-level build.gradle file:
+`classpath 'com.google.gms:google-services:3.0.0'`
+3. In your app build.gradle file place the follow code at the root:
+`apply plugin: 'com.google.gms.google-services'`
+4. Add the following required dependencies to your app’s build.gradle file:
+```java
+compile 'com.google.android.gms:play-services-ads:9.0.0'
+compile 'com.google.android.gms:play-services-gcm:9.0.0'
+```
+
+###### 4. Configure AndroidManifest.xml
+
+#### Methods
+
+#### Callbacks
+
+#### Example
+
 ## Deep Links
 
 ## VIP Ranks
