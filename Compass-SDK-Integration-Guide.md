@@ -205,7 +205,10 @@ Include the following under the application element. Note: "your-package-name" i
 ```
 
 #### Methods
-
+* `registerForPushNotifications`
+Enables the application for push notifications. This starts the process of retrieving a registration token with the GCM push service in order to start receiving push notifications on this device. This must be called by the developer to start receiving AdColony Compass push notifications. The callback onPushRegistrationSuccess or onPushRegistrationFailure will be called to indicate the state of registering for the AdColony Push Notification Service.
+* `unregisterForPushNotifications`
+This disables the application from receiving AdColony push notifications.
 #### Callbacks
 
 #### Example
