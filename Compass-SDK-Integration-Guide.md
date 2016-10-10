@@ -345,7 +345,7 @@ If the IAP product is not an in-game currency pack, the user will receive an awa
 
 If the IAP product is an in-game currency pack, the user will receive an award as a percentage of the currency pack quantity. This allows the user to receive a commensurate amount back even when developers offer currency packs at a non-linear scale. Send the amount of in-game currency within the product for `inGameCurrencyQuantityForProduct`.
 
-### Methods
+#### Methods
 * `grantRewardFromInAppPurchaseUse`: This method is used to grant a reward from the given IAP receipt. This receipt will be validated from a server. If the receipt has already been used or is invalid, no reward will be given. See `onInAppPurchaseRewardSuccess`.
 * _receipt_ - is the JSON receipt returned from the Google Play purchase object
 * _signature_ - is the signature from the Google Play purchase
@@ -353,10 +353,10 @@ If the IAP product is an in-game currency pack, the user will receive an award a
 * _priceMicro_ - result within getSkuDetails() for purchase
 * _inGameCurrencyQuantityForProduct_ - is an integer value representing the in-game value of the product. If the product is in-game currency, pass in the amount of currency granted. This will be used to give the users a percentage of this currency back as a bonus based on their VIP status. Passing 0 will cause any in-game currency reward to be based on the price of the item.
 
-### Examples
+#### Examples
 _Receipt_ and _receiptSignature_ are those sent down from Google Play during the transaction. The parameter _secretKey_ can be found on the AdColony Compass Dashboard. _Locale_ and _priceMicro_ are values obtained from the `getSkuDetails()` method in the query inventory callback.
 
-#### IAB-Helper Example
+##### IAB-Helper Example
 If the app utilizes Google’s IabHelper classes, these values will need to be manually pulled from the JSON string acquired by calling toString() on the getSkuDetails() method.
 ```java
 Map<String, String> detailsMap = new HashMap<String, String>();
@@ -395,7 +395,7 @@ IabHelper.OnIabPurchaseFinishedListener mPurchaseFinishedListener = new IabHelpe
 }
 ```
 
-#### Non IAB-Helper Implementation
+##### Non IAB-Helper Implementation
 If the application is not using the IabHelper implementation provided by Google, the app will need to retrieve these values from the Bundle returned by Google Play for getSkuDetails().
 ```java
 Map<String, Object> skuInfoMap = new Map<String, Object>();
@@ -476,6 +476,34 @@ void handleIAPResponse(resultCode, data) {
       AdColonyPubServices.grantRewardFromInAppPurchaseGoogle(purchaseData, dataSignature, secretKey, locale, priceMicro, inGameCurrentQuantityForProduct);
     }
   }
+}
+```
+
+#### Handling the IAP Response
+The developer will receive callbacks about IAP purchases, it is important to handle the success callback to grant an additional inGameCurrencyBonus to the user based on the amount of the purchase and their VIP rank.
+
+##### Callbacks
+* `onInAppPurchaseRewardSuccess`: This notification is fired after an in-app purchase is made and a reward has been granted. An internal toast message will have been queued. It is recommended that toasts are enabled via setNotificationsAllowed() when allowing users to make purchases. The first parameter, productId, is the product ID for the purchase reward requested. The second parameter, inGameCurrencyBonus, is the additional quantity of in-game currency the user will expect based on their VIP rank.
+* `onInAppPurchaseRewardDidFail' :This notification is fired after an in-app purchase is made, AdColonyPubServices tried to grant a reward, but failed. The first parameter, productId, is the product ID for the purchase reward requested. The second parameter, error, provides details to the error occurred when trying to grant a reward.
+
+##### IAP Response Example
+```java
+@Override
+public void onInAppPurchaseRewardSuccess(String productId, int inGameCurrencyBonus) {
+    // Give bonus reward
+}
+
+@Override
+public void onInAppPurchaseRewardDidFail(String productId, String error) {
+    // Reward not given
+
+    // Can't complete the transaction, typically this is due to one of the following:
+    // Network failure, client or server down
+    // server cannot connect to Google Play
+    // new client receipt the server doesn't recognize
+    // invalid receipt sent
+    // duplicate reeipt sent
+    // Inspect the error for more details
 }
 ```
 
