@@ -509,4 +509,63 @@ public void onInAppPurchaseRewardDidFail(String productId, String error) {
 
 ## User Interface
 
+### Methods
+* `showOverlay`: This will only show the overlay if the service is in the correct application state for displaying a overlay to the user. The call will be ignored in all other cases. Developers should listen to the onServiceAvailabilityChanged delegate callback and check isServiceAvailable to determine when to show a button for the overlay.
+* `isServiceAvailable`: Returns whether or not the Compass service is currently available.
+
+### Callbacks
+* `onAvailabilityChanged` : This notification is fired when the service availability has changed either due to an initialization, network condition, or server status. This callback should be used to determine the AdColonyPubServices overlay button visibility.
+* `onOverlayVisibilityChanged`: This notification is fired when the overlay either appears or disappears. The developer could use this to determine when to pause the app if necessary when the overlay is opened or resume when the overlay is closed.
+
+### Example
+```java
+public void PressOverlayButton() {
+    if (AdColonyPubServices.isServiceAvailable()) {
+        AdColonyPubServices.showOverlay();
+    }
+}
+
+public class MyAdColonyPubServicesCallbacks implements AdColonyPubServicesCallbacks {
+
+    // Sample callback implementation
+
+    @Override
+    public void onAvailabilityChanged(AdColonyPubServices.ServiceAvailability connectionStatus) {
+        // Show or hide buttons, Overlay, etc.
+        // This method will return an enum value for the connection status
+        // See the JavaDocs for more information.
+    }
+}
+```
+
 ## Usage Scenarios
+
+### Achievements
+Achievements allow developers to incentivize users to perform specific in-app actions, such as opening the app a consecutive number of days or completing a game level. Compass goes beyond standard achievement notifications to provide in-app rewards to users that complete them.
+
+Achievements and coordinated messages may be utilized with segment-based targeting to create ongoing releases of new app content for all categories of users.
+
+To use achievements:
+* From the developer portal:
+  * Setup a **Reward** (Settings > Rewards)
+  * Add a **Stat** (Settings > Stats)
+  * Create an **Achievement Set**
+  * From the **Achievement Set**, create a new **Achievement** referencing the **Stat** and **Reward**. This can be setup per VIP Rank.
+* From the application using the SDK:
+  * Initialize the AdColony with PubServices SDK.
+    * See Initialization section for details.
+  * Instrument the application for your stat, via `IncrementStat` or `SetStat`.
+    * See [Stats section](#Stats)Stats section for details.
+  * Handle granting the reward, via `OnGrantDigitalProductItem`.
+    * See [Reward Section](#rewards)Rewards section for details.
+  * The application should have a button for the user to access the overlay and see available achievements and redeem rewards. This button should respond to service availability messages sent from the SDK.
+    * See [UI section](#user-interface) for details.
+
+### Implementing a Badge Counter for Outstanding Redemptions Available
+
+### Showing the Overlay
+
+### Giving Feedback to Users After Digital Redemption
+
+### Freeing up Resources while in the Overlay
+
