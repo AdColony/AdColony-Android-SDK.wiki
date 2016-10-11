@@ -17,6 +17,7 @@ repositories {
     maven {
       url  "https://adcolony.bintray.com/AdColony"      
     }
+}
 ```
 
 Add the following lines to your 'dependencies' configuration within your module's build.gradle:
