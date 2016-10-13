@@ -36,7 +36,7 @@ dependencies {
 #####Or Manually:#####
 1. Download our SDK distribution. <br>
 2. Place adcolony.jar into your project's "libs" folder.
-3. Place the armeabi, armeabi-v7a, and x86 folders into your project's "libs" folder.
+3. Place the armeabi, armeabi-v7a, arm64-v8a, x86_64, and x86 folders into your project's "libs" folder as necessary.
 
 Add the following to your module's build.gradle under 'dependencies':
 
