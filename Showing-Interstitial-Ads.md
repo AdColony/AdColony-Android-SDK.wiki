@@ -22,7 +22,7 @@ Next, create an AdColonyInterstitialListener and request an ad. This request sho
 ```java
 AdColonyInterstitialListener listener = new AdColonyInterstitialListener() {
     @Override
-    public void onRequestFilled(AdColonyInterstitial ad ) {
+    public void onRequestFilled(AdColonyInterstitial ad) {
         /** Store and use this ad object to show your ad when appropriate */
     }
 };
