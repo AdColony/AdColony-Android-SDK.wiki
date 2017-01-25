@@ -7,8 +7,7 @@ Create and set reward listener for your app to be alerted of reward events:
 ```java
 AdColonyRewardListener listener = new AdColonyRewardListener() {
     @Override
-    public void onReward(AdColonyReward reward)
-    {
+    public void onReward(AdColonyReward reward) {
         /** Query the reward object for information here */
     }
 };
