@@ -8,7 +8,7 @@ import com.adcolony.sdk.*;
 Next, in your Activity's onCreate method, call configure like so:
 ```java
 @Override
-protected void onCreate(Bundle bundle){
+protected void onCreate(Bundle bundle) {
   super.onCreate(bundle);
   AdColony.configure(this, APP_ID, ZONE_IDS);
   ...
@@ -22,7 +22,7 @@ Next, create an AdColonyInterstitialListener and request an ad. This request sho
 ```java
 AdColonyInterstitialListener listener = new AdColonyInterstitialListener() {
     @Override
-    public void onRequestFilled(AdColonyInterstitial ad ){
+    public void onRequestFilled(AdColonyInterstitial ad ) {
         /** Store and use this ad object to show your ad when appropriate */
     }
 };
