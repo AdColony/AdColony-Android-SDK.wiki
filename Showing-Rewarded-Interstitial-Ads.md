@@ -8,14 +8,14 @@ Create and set reward listener for your app to be alerted of reward events:
 AdColonyRewardListener listener = new AdColonyRewardListener()
 {
     @Override
-    public void onReward( AdColonyReward reward )
+    public void onReward(AdColonyReward reward)
     {
         /** Query the reward object for information here */
     }
 };
 
 /** Set reward listener for your app to be alerted of reward events */
-AdColony.setRewardListener( listener );
+AdColony.setRewardListener(listener);
 ```
 ===
 ####Ensure Your Zone Is V4VC Enabled####
@@ -23,15 +23,36 @@ As shown below, ensure the zone you wish to show rewarded ads from is set to V4V
 [[assets/V4VC.png|alt=V4VC Zone]]
 
 ===
+####Rewarded App Options####
+If you would like to set a custom user id to be passed to your server for reward verification, you can set this via the AdColonyAppOptions object when configure is called:
+```java
+AdColonyAppOptions appOptions = new AdColonyAppOptions()
+    .setUserID("userid");
+
+/** Pass options with user id set with configure */
+AdColony.configure(this, appOptions, APP_ID, ZONE_ID);
+```
+If the user id changes at runtime (for example, if a new user logs in) you can update this information via the setAppOptions:
+
+```java
+/** Get current AdColonyAppOptions and change user id */
+AdColonyAppOptions appOptions = AdColony.getAppOptions()
+    .setUserID("newuserid");
+
+/** Send new information to AdColony */
+AdColony.setAppOptions(appOptions);
+``` 
+
+===
 ####Rewarded Ad Options####
 If you would like to use our reward confirmation/results dialogs, you can send in this information via the AdColonyAdOptions object when the ad request is made:
 ```java
 AdColonyAdOptions options = new AdColonyAdOptions()
-    .enableConfirmationDialog( true )
-    .enableResultsDialog( true );
+    .enableConfirmationDialog(true)
+    .enableResultsDialog(true);
 
 /** Pass in options object when ad request is made */
-AdColony.requestInterstitial( ZONE_ID, listener, options );
+AdColony.requestInterstitial(ZONE_ID, listener, options);
 ```
 Where 'ZONE_ID' is your String zone identifier and 'listener' is your AdColonyInterstitialListener object for this request.
 
@@ -48,7 +69,7 @@ You must make your URL respond appropriately to the AdColony callback. The forma
 
 [http://www .yourserver.com/anypath/callback_url.php]?id=[ID]&uid=[USER_ID]&zone=[ZONE_ID]&amount=[CURRENCY_AMOUNT]&currency=[CURRENCY_TYPE]&verifier=[HASH]&open_udid=[OPEN_UDID]&udid=[UDID]&odin1=[ODIN1]&mac_sha1=[MAC_SHA1]<br><br>
 
-Note that open_udid, udid, odin1, and mac_sha1 will always be empty on Android. If your application provides a custom user ID to AdColony, you will need to add “&custom_id=[CUSTOM_ID]” to the end your zone’s callback URL or it will not be provided to your server. You will also need to append the custom ID to the end of your test string before hashing and checking against your verifier.<br><br>
+Note that open_udid, udid, odin1, and mac_sha1 will always be empty on Android. If your application provides a custom user ID to AdColony (see Rewarded App Options above), you will need to add “&custom_id=[CUSTOM_ID]” to the end your zone’s callback URL or it will not be provided to your server. You will also need to append the custom ID to the end of your test string before hashing and checking against your verifier.<br><br>
 
 It is not necessary to use PHP for your callback URL. You can use any server side language that supports an MD5 hash check to respond to URL requests on your server.<br><br>
 
