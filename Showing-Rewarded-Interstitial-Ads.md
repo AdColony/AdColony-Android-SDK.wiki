@@ -5,8 +5,7 @@ In general, the process and API for showing a rewarded interstitial ad is the sa
 ####Listen For Reward Events####
 Create and set reward listener for your app to be alerted of reward events:
 ```java
-AdColonyRewardListener listener = new AdColonyRewardListener()
-{
+AdColonyRewardListener listener = new AdColonyRewardListener() {
     @Override
     public void onReward(AdColonyReward reward)
     {
