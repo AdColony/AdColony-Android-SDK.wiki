@@ -22,7 +22,7 @@ As shown below, ensure the zone you wish to show rewarded ads from is set to V4V
 
 ===
 ####Rewarded App Options####
-If you would like to set a custom user id to be passed to your server for reward verification, you can set this via the AdColonyAppOptions object when configure is called:
+If you would like to set a custom user id to be passed to your server for reward verification, you can set this via the AdColonyAppOptions object when configure is called initially at app launch:
 ```java
 AdColonyAppOptions appOptions = new AdColonyAppOptions()
     .setUserID("userid");
