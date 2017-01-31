@@ -13,14 +13,11 @@ repositories {
     /** The default repository for Android Studio projects */
     jcenter() 
 
-    /** The private repository required for the AdColony 3.0 beta */
+    /** The repository required for AdColony 3.0 and above */
     maven {
-      url  "https://adcolony.bintray.com/AdColony"
-      credentials {
-          username "adcbeta"
-          password "80a174d9b864ca853a300823f8d3a01486849d00"
-        }
+      url  "https://adcolony.bintray.com/AdColony"      
     }
+}
 ```
 
 Add the following lines to your 'dependencies' configuration within your module's build.gradle:
@@ -30,17 +27,16 @@ dependencies {
   /** 
    * Any other dependencies your module has are placed in this dependency configuration
    */
-
-  compile 'com.adcolony:ads:3.0.3.2'
-  compile 'com.google.android.gms:play-services-ads:9.4.0'
-  compile 'com.android.support:support-annotations:24.2.0'
+  compile 'com.adcolony:sdk:3.0.7'
+  compile 'com.google.android.gms:play-services-ads:10.0.1'
+  compile 'com.android.support:support-annotations:25.0.1'
 }
 ```
 
 #####Or Manually:#####
 1. Download our SDK distribution. <br>
 2. Place adcolony.jar into your project's "libs" folder.
-3. Place the armeabi, armeabi-v7a, and x86 folders into your project's "libs" folder.
+3. Place the armeabi, armeabi-v7a, arm64-v8a, x86_64, and x86 folders into your project's "libs" folder as necessary.
 
 Add the following to your module's build.gradle under 'dependencies':
 

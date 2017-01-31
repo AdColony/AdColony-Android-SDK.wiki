@@ -8,10 +8,9 @@ import com.adcolony.sdk.*;
 Next, in your Activity's onCreate method, call configure like so:
 ```java
 @Override
-protected void onCreate( Bundle bundle )
-{
-  super.onCreate( bundle );
-  AdColony.configure( this, APP_ID, ZONE_IDS );
+protected void onCreate(Bundle bundle) {
+  super.onCreate(bundle);
+  AdColony.configure(this, APP_ID, ZONE_IDS);
   ...
 }
 ```
@@ -21,16 +20,14 @@ Replace APP_ID and ZONE_IDS with your app and zone ids gathered from the [AdColo
 ####Step 2: Request an Interstitial Ad####
 Next, create an AdColonyInterstitialListener and request an ad. This request should take place sometime before you plan on displaying the interstitial.
 ```java
-AdColonyInterstitialListener listener = new AdColonyInterstitialListener() 
-{
+AdColonyInterstitialListener listener = new AdColonyInterstitialListener() {
     @Override
-    public void onRequestFilled( AdColonyInterstitial ad )
-    {
+    public void onRequestFilled(AdColonyInterstitial ad) {
         /** Store and use this ad object to show your ad when appropriate */
     }
 };
 
-AdColony.requestInterstitial( ZONE_ID, listener );
+AdColony.requestInterstitial(ZONE_ID, listener);
 ```
 ===
 ####Step 3: Show the Interstitial Ad####
