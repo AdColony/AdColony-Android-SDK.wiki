@@ -275,7 +275,7 @@ The client can optionally defer when messages appear by turning off the display 
 **NOTE:** In-app messages will only be shown after some type of communication with our server after the message is sent. For instance, updating a stat, reinitializing, or sending some event data. To conserve battery usage with the SDK, a persistent connection to our server is not maintained. In-app messages are not pushed to clients immediately like normal push notifications.
 
 #### Configure AndroidManifest.xml
-If you are using version prior to 3.0.7.0, add the following activity decalration to your application tag:
+If you are using version prior to 3.0.7.0, add the following activity declaration to your application tag:
 ```java
 <activity
     android:configChanges="keyboard|keyboardHidden"
