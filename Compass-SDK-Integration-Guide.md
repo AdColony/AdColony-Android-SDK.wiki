@@ -272,7 +272,7 @@ In-app messages display on the screen for a few seconds to notify the user of an
 
 The client can optionally defer when messages appear by turning off the display of notifications. This would be useful if you would like to prohibit notifications during gameplay. It is then the developer’s responsibility to re-enable when ready. Any outstanding notifications will be shown at that time. **The default behavior of the service is to display all queued notifications immediately.**
 
-*NOTE:* In-app messages will only be shown after some type of communication with our server after the message is sent. For instance, updating a stat, reinitializing, or sending some event data. To conserve battery usage with the SDK, a persistent connection to our server is not maintained. In-app messages are not pushed to clients immediately like normal push notifications.
+**NOTE:** In-app messages will only be shown after some type of communication with our server after the message is sent. For instance, updating a stat, reinitializing, or sending some event data. To conserve battery usage with the SDK, a persistent connection to our server is not maintained. In-app messages are not pushed to clients immediately like normal push notifications.
 
 #### Configure AndroidManifest.xml
 If you are using version prior to 3.0.7.0, add the following activity decalration to your application tag:
@@ -291,7 +291,7 @@ If you are using version 3.0.7.0, add the following activity declaration to your
     android:theme="@android:style/Theme.Translucent"
     android:configChanges="keyboardHidden|orientation|screenSize"/>
 ```
-If you are using version 3.1.0.0 and above, add the following activity declaration to your application tag in your AndroidManifest:
+If you are using version 3.1.0.0 or later, add the following activity declaration to your application tag in your AndroidManifest:
 ```java
 <activity
     android:name="com.adcolony.sdk.AdColonyPubServicesViewActivity"
@@ -613,7 +613,7 @@ public void onInAppPurchaseRewardDidFail(String productId, String error) {
 ## User Interface
 
 ### Configure AndroidManifest.xml
-If using version less than 3.1.0.0 add the following activity declaration under the application tag:
+If using version prior to 3.1.0.0 add the following activity declaration under the application tag:
 ```java
 <activity
     android:configChanges="keyboard|keyboardHidden|orientation|screenSize"
@@ -622,7 +622,7 @@ If using version less than 3.1.0.0 add the following activity declaration under 
     android:theme="@android:style/Theme.Dialog"/>
 ```
 
-If you are using version 3.1.0.0 and above, add the following activity declaration under the application tag:
+If you are using version 3.1.0.0 or later, add the following activity declaration under the application tag:
 ```java
 <activity
     android:name="com.adcolony.sdk.AdColonyPubServicesViewActivity"
