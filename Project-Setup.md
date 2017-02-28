@@ -102,6 +102,13 @@ Add the following to your ProGuard configuration:<br>
 ```
 If you are using Eclipse, please make note of [this setup page](https://developers.google.com/android/guides/setup#Proguard) for Google Play Services ProGuard information.
 
+We make protected use of Activity's Multi-Window APIs at runtime, so if your application targets below API level 24 you'll need to add the following to your configuration:<br>
+
+```
+# For removing warnings due to lack of Multi-Window support
+-dontwarn android.app.Activity
+```
+
 ===
 ####Step 5: Gather Information From Your AdColony Account####
 Log in to the AdColony [Dashboard](http://clients.adcolony.com) and create an app and desired zones on the website by following the instructions provided there (please refer to "[Setting up Apps and Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones)" for help). Then retrieve your app ID and your corresponding zone IDs for integration (see [[Showing Interstitial Ads]]).
