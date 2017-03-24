@@ -2,6 +2,7 @@
 In general, the process and API for showing a rewarded interstitial ad is the same as for our interstitial ads (see [[Showing Interstitial Ads]]). Below are any additional instructions/options for our rewarded interstitials.
 
 ===
+
 #### Listen For Reward Events ####
 Create and set reward listener for your app to be alerted of reward events:
 ```java
