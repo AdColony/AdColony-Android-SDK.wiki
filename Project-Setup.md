@@ -56,6 +56,7 @@ Set the following 4 permissions in your project's "AndroidManifest.xml":<br><br>
 2. ACCESS_NETWORK_STATE<br>
 3. WRITE_EXTERNAL_STORAGE (optional)<br>
 4. VIBRATE (optional)<br>
+
 You can do this by pasting the following lines before the \<application...> tag:
 ```xml
 <uses-permission android:name="android.permission.INTERNET" />
@@ -73,10 +74,11 @@ android:configChanges="keyboardHidden|orientation|screenSize"
 android:hardwareAccelerated="true"/>
 ```
 ---
-## Step 3: Integrate Google Play Services Ads Library ####
+## Step 3: Add Google Play Services Ads Library ##
 In order to comply with [Google's developer program policies](https://play.google.com/about/developer-content-policy.html), we need to have access to advertising classes within the [Google Play Services SDK](https://developers.google.com/android/guides/setup) for advertising ID retrieval.
+
 ---
-## Step 4: ProGuard Configuration ####
+## Step 4: ProGuard Configuration ##
 Add the following to your ProGuard configuration:<br>
 ```
 # For communication with AdColony's WebView
@@ -91,5 +93,5 @@ We make protected use of Activity's Multi-Window APIs at runtime, so if your app
 -dontwarn android.app.Activity
 ```
 ---
-## Step 5: Gather Information From Your AdColony Account ####
+## Step 5: Gather Information From Your AdColony Account ##
 Log in to the AdColony [Dashboard](http://clients.adcolony.com) and create an app and desired zones on the website by following the instructions provided there (please refer to "[Setting up Apps and Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones)" for help). Then retrieve your app ID and your corresponding zone IDs for integration (see [[Showing Interstitial Ads]]).
