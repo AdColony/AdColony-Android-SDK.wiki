@@ -85,6 +85,11 @@ Add the following to your ProGuard configuration:<br>
 -keepclassmembers class * { 
     @android.webkit.JavascriptInterface <methods>; 
 }
+
+# Keep ADCNative class members unobfuscated
+-keepclassmembers class com.adcolony.sdk.ADCNative** {
+    *;
+ }
 ```
 If you are using Eclipse, please make note of [this setup page](https://developers.google.com/android/guides/setup#Proguard) for Google Play Services ProGuard information.
 We make protected use of Activity's Multi-Window APIs at runtime, so if your application targets below API level 24 you'll need to add the following to your configuration:<br>
