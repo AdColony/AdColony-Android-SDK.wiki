@@ -55,7 +55,7 @@ Set the following 4 permissions in your project's "AndroidManifest.xml":<br><br>
 1. INTERNET<br>
 2. ACCESS_NETWORK_STATE<br>
 3. WRITE_EXTERNAL_STORAGE (optional)<br>
-   This permission is used for certain ads that all the user to save a screenshot to their phone. 
+   This permission is used for certain ads that allow the user to save a screenshot to their phone. 
    Note that with this permission on devices running Android 6.0 (API 23) or higher, this permission must 
    be requested from the user. See [Requesting Permissions](https://developer.android.com/guide/topics/permissions/requesting.html) for more details. <br>
 4. VIBRATE (optional)<br>
