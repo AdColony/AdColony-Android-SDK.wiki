@@ -2,8 +2,8 @@
 ---
 ### Contents ###
 * [[API Details]]
-* [[GDPR]]
 * [[Project Setup]]
 * [[Showing Interstitial Ads]]
 * [[Showing Rewarded Interstitial Ads]]
 * [[Showing Native Ads]]
+* [[GDPR]]
