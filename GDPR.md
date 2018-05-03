@@ -6,37 +6,18 @@ This documentation is provided for compliance with the European Union's General 
 ---
 
 ### Passing Consent via AdColonyAppOptions ###
-#### Versions 3.3.4 and Above ####
 In the Android SDK v3.3.4, we have added explicit methods to our AdColonyAppOptions API for GDPR compliance. You may use any combinations of these options.
-
-##### Example Code ####
-```java
-AdColonyAppOptions options = new AdColonyAppOptions()
-    .setForgetDevice(true)
-    .setDisableProcessingPersonalInformation(true)
-    .setDisableStoringPersonalInformation(true);
-
-// Pass options object to AdColony in configure call
-AdColony.configure(activity, options, APP_ID, ZONE_ID);
-```
-
----
-
-#### Versions 3.3.3 and Below ####
-If you are using the Android SDK v3.3.3 or lower, you must use our `setOption()` methods to pass this information with specific keys:<br>
-* `forget_device` : boolean - Setting to inform AdColony and all downstream consumers to remove all sensitive personal data for this device.
-* `disable_processing` : boolean - Setting to disable processing of sensitive personal data within AdColony and all downstream consumers of that data.
-* `disable_storage` : boolean - Setting to disable storage of sensitive personal data within AdColony and all downstream consumers of that data.
-
-You may use any combinations of these options.
 
 ##### Example Code #####
 ```java
-AdColonyAppOptions options = new AdColonyAppOptions()
-    .setOption("forget_device", true)
-    .setOption("disable_processing", true)
-    .setOption("disable_storage", true);
+// Your user's consent String
+String consent = "yourUsersConsentString";
 
-// Pass options object to AdColony in configure call
+AdColonyAppOptions options = new AdColonyAppOptions()
+    .setGDPRConsentString(consent)
+    .setGDPRRequired(true);
+
+// Pass options object to AdColony in configure call, or later in the session via
+// AdColony.setAppOptions().
 AdColony.configure(activity, options, APP_ID, ZONE_ID);
 ```
