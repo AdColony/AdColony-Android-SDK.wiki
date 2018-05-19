@@ -1,7 +1,7 @@
 ### Overview ###
 This documentation is provided for compliance with the European Union's General Data Protection Regulation (GDPR). If you are collecting consent from your users, you can make use of APIs discussed below to inform AdColony and all downstream consumers of this information. Please see our [GDPR FAQ](https://www.adcolony.com/gdpr/) for more information.
 
-*NOTE: We are currently accessing the finalized documentation (posted 25 April 2018) on the IAB Transparency and Consent Standard for further SDK updates that may be necessary.*
+This method follows the guidelines provided by the [Interactive Advertisement Bureau](https://iabtechlab.com/standards/gdpr-transparency-and-consent-framework/). More information on what the consent string should contain and how to build it can be found [here](https://github.com/InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework/blob/master/Consent%20string%20and%20vendor%20list%20formats%20v1.1%20Final.md#consent-string-and-vendor-list-format-v11-), and the official helper SDKs can be found [here](https://github.com/InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework/tree/master/Consent%20String%20SDK).
 
 ---
 
@@ -11,7 +11,7 @@ In the Android SDK v3.3.4, we have added explicit methods to our AdColonyAppOpti
 ##### Example Code #####
 ```java
 // Your user's consent String
-String consent = "yourUsersConsentString";
+String consent = "...";
 
 AdColonyAppOptions options = new AdColonyAppOptions()
     .setGDPRConsentString(consent)
