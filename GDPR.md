@@ -11,10 +11,12 @@ In the Android SDK v3.3.4, we have added explicit methods to our AdColonyAppOpti
 // Your user's consent String. In this case, the user has given consent to store
 // and process personal information.
 String consent = "1";
-
+// setGDPRRequired will determine the GDPR requirement of the user. If it's set to true, 
+// the user's subject to the GDPR laws. If you set it to false, 
+// the value of consent string will be ignored.
 AdColonyAppOptions options = new AdColonyAppOptions()
     .setGDPRConsentString(consent)
-    .setGDPRRequired(true);
+    .setGDPRRequired(true); 
 
 // Pass options object to AdColony in configure call, or later in the session via
 // AdColony.setAppOptions().
