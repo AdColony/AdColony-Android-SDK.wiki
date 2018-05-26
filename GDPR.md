@@ -24,4 +24,4 @@ AdColonyAppOptions options = new AdColonyAppOptions()
 AdColony.configure(activity, options, APP_ID, ZONE_ID);
 ```
 ---
-**_NOTE:_** Originally this method was designed to follow the guidelines provided by the [Interactive Advertisement Bureau](https://iabtechlab.com/standards/gdpr-transparency-and-consent-framework/). At the time of our GDPR compliant 3.3.4 release, these guidelines have not been finalized. A separate announcement will be made in the future when this changes.
+**_NOTE:_** Originally this method for passing consent was designed to follow the guidelines provided by the [Interactive Advertisement Bureau](https://iabtechlab.com/standards/gdpr-transparency-and-consent-framework/). At the time of our GDPR compliant 3.3.4 release, these guidelines have not been finalized. A separate announcement will be made in the future when this changes.
