@@ -78,6 +78,14 @@ android:hardwareAccelerated="true"/>
 android:configChanges="keyboardHidden|orientation|screenSize"
 android:hardwareAccelerated="true"/>
 ```
+**_NOTE:_** In order to take full advantage of our ad inventory on Android Pie devices with the targetSdkVersion set to 28 or higher in your build.gradle, you should set the usesCleartextTraffic attribute in your AndroidManifest.xml to true. This is to ensure those devices continue receiving ads with http asset URLs (https://developer.android.com/training/articles/security-config#CleartextTrafficPermitted mentions that cleartext support is disabled by default starting with Android Pie):
+```xml
+<application
+    ...
+    android:usesCleartextTraffic="true">
+    ...
+</application>
+```
 ---
 ## Step 3: Add Google Play Services Ads Library ##
 In order to comply with [Google's developer program policies](https://play.google.com/about/developer-content-policy.html), we need to have access to advertising classes within the [Google Play Services SDK](https://developers.google.com/android/guides/setup) for advertising ID retrieval.
