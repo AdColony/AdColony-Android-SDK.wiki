@@ -5,7 +5,7 @@
 * [[GDPR]]
 * [[API Details]]
 
---
+---
 
 There are a few quick steps that must be taken prior to integrating AdColony ads into your application:
 
