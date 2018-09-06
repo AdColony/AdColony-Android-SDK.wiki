@@ -6,7 +6,7 @@
 
 ---
 
-Once you've performed the required project setup, you can display an AdColony interstitial ad in your app in 3 easy steps:
+Once you've performed the required project setup, you can display an AdColony interstitial ad in your app in a few easy steps:
 
 ## Step 1: Import and Configure AdColony ##
 First, make sure you have imported the AdColony library:

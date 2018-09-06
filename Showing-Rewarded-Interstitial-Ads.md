@@ -6,7 +6,11 @@
 
 ---
 
-In general, the process and API for showing a rewarded interstitial ad is the same as for our interstitial ads (see [[Showing Interstitial Ads]]). Below are any additional instructions/options for our rewarded interstitials.
+In general, the process and API for showing a rewarded interstitial ad is the same as for our interstitial ads. Below are any additional instructions/options for our rewarded interstitials.
+
+## Configuring Zone for Rewards ##
+As shown below, ensure the zone you wish to show rewarded ads from is set to V4VC on the AdColony dashboard:
+[[assets/zone-type-v4vc.png|alt=AdColony V4VC Zone Config]] 
 
 ## Listen For Reward Events ##
 Create and set reward listener for your app to be alerted of reward events:
@@ -21,25 +25,22 @@ AdColonyRewardListener listener = new AdColonyRewardListener() {
 /** Set reward listener for your app to be alerted of reward events */
 AdColony.setRewardListener(listener);
 ```
-## Ensure Your Zone Is V4VC Enabled ##
-As shown below, ensure the zone you wish to show rewarded ads from is set to V4VC on the AdColony dashboard:
-[[assets/V4VC.png|alt=V4VC Zone]]
 
 ## Rewarded App Options ##
 If you would like to set a custom user id to be passed to your server for reward verification, you can set this via the AdColonyAppOptions object when configure is called initially at app launch:
+
 ```java
-AdColonyAppOptions appOptions = new AdColonyAppOptions()
-    .setUserID("userid");
+AdColonyAppOptions appOptions = new AdColonyAppOptions().setUserID("userid");
 
 /** Pass options with user id set with configure */
 AdColony.configure(this, appOptions, APP_ID, ZONE_ID);
 ```
+
 If the user id changes at runtime (for example, if a new user logs in) you can update this information via the setAppOptions:
 
 ```java
 /** Get current AdColonyAppOptions and change user id */
-AdColonyAppOptions appOptions = AdColony.getAppOptions()
-    .setUserID("newuserid");
+AdColonyAppOptions appOptions = AdColony.getAppOptions().setUserID("newuserid");
 
 /** Send new information to AdColony */
 AdColony.setAppOptions(appOptions);
@@ -62,22 +63,31 @@ To provide security for your virtual currency economy, AdColony issues callbacks
 
 In AdColony we have an option to enable client­-side handling of virtual currency. Please note that use of this option is not advised because there is no way to create a secure client-­side virtual currency system. While we do our best to obfuscate our client­-side system, it is not possible to ensure its security. If you are unable to use a server to manage your virtual currency system, contact support@adcolony.com for usage guidelines.
 
-### Step 1 ###
+### Step 1 - Configuring Your Zone for Server-side Rewards ###
+To enable server-side rewards for your zone, you must disable the client-side setting in our portal. Please see below:
 
-You must create a URL on your servers to receive the AdColony callback. The callback URL must not require any authentication to reach your server. Once you have chosen this URL, you should input it in the video zone configuration page on the [Control Panel](http://clients.adcolony.com).
+[[assets/server-side-rewards.png|alt=Server-side Zone Config]]
 
-### Step 2 ###
+### Step 2 - Creating a callback URL ###
+You must create a URL on your servers to receive the AdColony callback. The callback URL must not require any authentication to reach your server. Note that this does not mean your callback URL cannot be over HTTPS. It just means there must not be a login (or something to that effect) via header or otherwise.
+
 You must make your URL respond appropriately to the AdColony callback. The format of the URL that AdColony will call is as follows, where brackets indicate strings that will vary based on your application and the details of the transaction:
 
 ```[http://www .yourserver.com/anypath/callback_url.php]?id=[ID]&uid=[UID]&zone=[ZONE_ID]&amount=[CURRENCY_AMOUNT]&currency=[CURRENCY_TYPE]&verifier=[HASH]&open_udid=[OPEN_UDID]&udid=[UDID]&odin1=[ODIN1]&mac_sha1=[MAC_SHA1]```
 
 Note that `open_udid`, `udid`, `odin1`, and `mac_sha1` will always be empty on Android. If your application provides a custom user ID to AdColony (see Rewarded App Options above), you will need to add `&custom_id=[CUSTOM_ID]` to the end your zone’s callback URL or it will not be provided to your server. You will also need to append the custom ID to the end of your test string before hashing and checking against your verifier.
 
-The `CUSTOM_ID` field mentioned in the callback is populated from the `AppOptions.UserId` field. The UID field is an internal id.
+The `CUSTOM_ID` field mentioned in the callback is populated from the AppOption's `UserId` field. The UID field is an internal id.
 
-It is not necessary to use PHP for your callback URL. You can use any server side language that supports an MD5 hash check to respond to URL requests on your server.
+Once you have chosen this URL, you should input it in the video zone configuration page on the [Control Panel](http://clients.adcolony.com).
 
-For your convenience, the following PHP with MySQL sample code illustrates how to access the URL parameters, perform an MD5 hash check, check for duplicate transactions, and how to respond appropriately from the URL:
+[[assets/server-side-rewards-2.png|alt=Server-side Zone Config]]
+
+### Step 3 - Handling the AdColony Callbacks ###
+You can use any server side language that supports an MD5 hash check to respond to URL requests on your server.
+
+Even though it is not necessary to use PHP for your callback URL, for your convenience, the following PHP with MySQL sample code illustrates how to access the URL parameters, perform an MD5 hash check, check for duplicate transactions, and how to respond appropriately from the URL:
+
 ```php
 <?php
 
@@ -128,7 +138,6 @@ For your convenience, the following PHP with MySQL sample code illustrates how t
     }
     //award the user the appropriate amount and type of currency here 
     echo"vc_success";
-
 ?>
 ```
 The MySQL database table referenced by the previous PHP sample can be created using the following code:
@@ -145,7 +154,7 @@ To prevent duplicate transactions, you must make a record of the id of every tra
 
 After checking for duplicate transactions, you should reward your user the specified amount of the specified type of currency.
 
-### Step 3 ###
+### Step 4 - Configuring Your Server's Responses ###
 You must ensure your server's response is appropriate based on the result of the transaction:<br>
 * `vc_success`
   * Transaction finished. Return this when the callback is received and user credited.

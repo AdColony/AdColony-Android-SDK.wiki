@@ -9,7 +9,9 @@
 There are a few quick steps that must be taken prior to integrating AdColony ads into your application:
 
 ## Step 1: Installation ##
-### Option 1: Via Gradle: ####
+
+### Option 1: Via Gradle: ###
+
 Add the following Maven configuration to your build.gradle file that contains your application's or module's 'repositories' configuration block:
 ```
 /** 
@@ -36,7 +38,9 @@ dependencies {
   implementation 'com.android.support:support-annotations:25.0.1'
 }
 ```
-### Option 2: Manually: ####
+
+### Option 2: Manually: ###
+
 1. Download our SDK distribution from [here](https://github.com/AdColony/AdColony-Android-SDK-3/tree/master/Library). <br>
 2. Place adcolony.jar into your project's "libs" folder.
 3. Place the armeabi, armeabi-v7a, arm64-v8a, x86_64, and x86 folders into your project's "libs" folder as necessary.
@@ -58,8 +62,9 @@ android {
   }
 }
 ```
----
+
 ## Step 2: Edit Manifest ##
+
 Set the following 4 permissions in your project's "AndroidManifest.xml":<br><br>
 1. INTERNET<br>
 2. ACCESS_NETWORK_STATE<br>
@@ -95,12 +100,14 @@ android:hardwareAccelerated="true"/>
     ...
 </application>
 ```
----
+
 ## Step 3: Add Google Play Services Ads Library ##
+
 In order to comply with [Google's developer program policies](https://play.google.com/about/developer-content-policy.html), we need to have access to advertising classes within the [Google Play Services SDK](https://developers.google.com/android/guides/setup) for advertising ID retrieval.
 
----
+
 ## Step 4: ProGuard Configuration ##
+
 Add the following to your ProGuard configuration:<br>
 ```
 # For communication with AdColony's WebView
@@ -119,6 +126,7 @@ We make protected use of Activity's Multi-Window APIs at runtime, so if your app
 # For removing warnings due to lack of Multi-Window support
 -dontwarn android.app.Activity
 ```
----
+
 ## Step 5: Gather Information From Your AdColony Account ##
+
 Log in to the AdColony [Dashboard](http://clients.adcolony.com) and create an app and desired zones on the website by following the instructions provided there (please refer to "[Setting up Apps and Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones)" for help). Then retrieve your app ID and your corresponding zone IDs for integration (see [[Showing Interstitial Ads]]).
