@@ -1,5 +1,14 @@
-### Instructions ###
+## Contents ##
+* [[Project Setup]]
+* Showing Interstitial Ads
+* [[Showing Rewarded Interstitial Ads]]
+* [[GDPR]]
+* [[API Details]]
+
+---
+
 Once you've performed the required project setup, you can display an AdColony interstitial ad in your app in 3 easy steps:
+
 #### Step 1: Import and Configure AdColony ####
 First, make sure you have imported the AdColony library:
 ```java
