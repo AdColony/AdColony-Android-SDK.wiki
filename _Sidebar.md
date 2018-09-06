@@ -1,4 +1,4 @@
-<img src="assets/logo-title.png" alt="AdColony Logo" width="150"/>
+<img src="assets/ac_logo_black.png" alt="AdColony Logo and Title" width="150"/>
 
 * [Android SDK](https://github.com/AdColony/AdColony-Android-SDK-3)
 * [iOS SDK](https://github.com/AdColony/AdColony-iOS-SDK-3)
