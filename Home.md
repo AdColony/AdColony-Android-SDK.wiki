@@ -1,8 +1,6 @@
-[[assets/logo-title.png|alt=AdColony Logo and Title]]
----
-### Contents ###
-* [[API Details]]
+## Contents ##
 * [[Project Setup]]
 * [[Showing Interstitial Ads]]
 * [[Showing Rewarded Interstitial Ads]]
 * [[GDPR]]
+* [[API Details]]
