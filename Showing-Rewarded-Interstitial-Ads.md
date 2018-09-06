@@ -1,8 +1,15 @@
-### Instructions ###
-In general, the process and API for showing a rewarded interstitial ad is the same as for our interstitial ads (see [[Showing Interstitial Ads]]). Below are any additional instructions/options for our rewarded interstitials.
+## Contents ##
+* [[Project Setup]]
+* [[Showing Interstitial Ads]]
+* Showing Rewarded Interstitial Ads
+* [[GDPR]]
+* [[API Details]]
 
 ---
-#### Listen For Reward Events ####
+
+In general, the process and API for showing a rewarded interstitial ad is the same as for our interstitial ads (see [[Showing Interstitial Ads]]). Below are any additional instructions/options for our rewarded interstitials.
+
+## Listen For Reward Events ##
 Create and set reward listener for your app to be alerted of reward events:
 ```java
 AdColonyRewardListener listener = new AdColonyRewardListener() {
@@ -15,13 +22,11 @@ AdColonyRewardListener listener = new AdColonyRewardListener() {
 /** Set reward listener for your app to be alerted of reward events */
 AdColony.setRewardListener(listener);
 ```
----
-#### Ensure Your Zone Is V4VC Enabled ####
+## Ensure Your Zone Is V4VC Enabled ##
 As shown below, ensure the zone you wish to show rewarded ads from is set to V4VC on the AdColony dashboard:
 [[assets/V4VC.png|alt=V4VC Zone]]
 
----
-#### Rewarded App Options ####
+## Rewarded App Options ##
 If you would like to set a custom user id to be passed to your server for reward verification, you can set this via the AdColonyAppOptions object when configure is called initially at app launch:
 ```java
 AdColonyAppOptions appOptions = new AdColonyAppOptions()
@@ -41,8 +46,7 @@ AdColonyAppOptions appOptions = AdColony.getAppOptions()
 AdColony.setAppOptions(appOptions);
 ``` 
 
----
-#### Rewarded Ad Options ####
+## Rewarded Ad Options ##
 If you would like to use our reward confirmation/results dialogs, you can send in this information via the AdColonyAdOptions object when the ad request is made:
 ```java
 AdColonyAdOptions options = new AdColonyAdOptions()
@@ -54,15 +58,13 @@ AdColony.requestInterstitial(ZONE_ID, listener, options);
 ```
 Where 'ZONE_ID' is your String zone identifier and 'listener' is your AdColonyInterstitialListener object for this request.
 
----
-#### Server-Side Rewards ####
+## Server-Side Rewards ##
 To provide security for your virtual currency economy, AdColony issues callbacks which use message hashing for security directly to your servers that handle your virtual currency. In order to reward your users with the virtual currency rewarded by AdColony, you should create a callback URL on your game’s server system. AdColony will pass URL parameters to your game’s server via this URL, which are then used to update a user’s virtual currency balance in your system. <br><br>
 In AdColony we have an option to enable client­-side handling of virtual currency. Please note that use of this option is not advised because there is no way to create a secure client-­side virtual currency system. While we do our best to obfuscate our client­-side system, it is not possible to ensure its security. If you are unable to use a server to manage your virtual currency system, contact support@adcolony.com for usage guidelines.
-####Step 1####
+### Step 1 ###
 You must create a URL on your servers to receive the AdColony callback. The callback URL must not require any authentication to reach your server. Once you have chosen this URL, you should input it in the video zone configuration page on the [Control Panel](http://clients.adcolony.com).
 
----
-#### Step 2 ####
+### Step 2 ###
 You must make your URL respond appropriately to the AdColony callback. The format of the URL that AdColony will call is as follows, where brackets indicate strings that will vary based on your application and the details of the transaction:<br><br>
 
 [http://www .yourserver.com/anypath/callback_url.php]?id=[ID]&uid=[UID]&zone=[ZONE_ID]&amount=[CURRENCY_AMOUNT]&currency=[CURRENCY_TYPE]&verifier=[HASH]&open_udid=[OPEN_UDID]&udid=[UDID]&odin1=[ODIN1]&mac_sha1=[MAC_SHA1]<br><br>
@@ -140,8 +142,7 @@ PRIMARY KEY (`id`)
 To prevent duplicate transactions, you must make a record of the id of every transaction received, and check each incoming transaction id against that record after verifying the parameters. If a transaction is a duplicate, there is no need to reward the user.<br><br>
 After checking for duplicate transactions, you should reward your user the specified amount of the specified type of currency.
 
----
-#### Step 3 ####
+### Step 3 ###
 You must ensure your server's response is appropriate based on the result of the transaction:<br>
 * "vc_success"
   * Transaction finished. Return this when the callback is received and user credited.
