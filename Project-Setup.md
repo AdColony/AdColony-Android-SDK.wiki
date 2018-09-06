@@ -1,4 +1,14 @@
+## Contents ##
+* [[Project Setup]]
+* [[Showing Interstitial Ads]]
+* [[Showing Rewarded Interstitial Ads]]
+* [[GDPR]]
+* [[API Details]]
+
+--
+
 There are a few quick steps that must be taken prior to integrating AdColony ads into your application:
+
 ## Step 1: Installation ##
 ### Option 1: Via Gradle: ####
 Add the following Maven configuration to your build.gradle file that contains your application's or module's 'repositories' configuration block:
