@@ -19,6 +19,7 @@ Add the following Maven configuration to your build.gradle file that contains yo
  * block and not your buildscript's 'repositories' configuration block
  */
 repositories {
+    google()
     /** The default repository for Android Studio projects */
     jcenter() 
     /** The repository required for AdColony 3.0 and above */
@@ -30,12 +31,16 @@ repositories {
 Add the following lines to your 'dependencies' configuration within your module's build.gradle:
 ```
 dependencies {
-  /** 
-   * Any other dependencies your module has are placed in this dependency configuration
-   */
-  implementation 'com.adcolony:sdk:3.3.5'
-  implementation 'com.google.android.gms:play-services-ads:10.0.1'
-  implementation 'com.android.support:support-annotations:25.0.1'
+    /** 
+     * Any other dependencies your module has are placed in this dependency configuration
+     */
+    implementation 'androidx.appcompat:appcompat:1.0.0'
+    implementation 'com.adcolony:sdk:3.3.5'
+    // 16.0.0 is the latest version of the ads API supported by AdColony.
+    // Attempting to use version 17.0.0 leads to a crash
+    // because we cannot set the AdMob App ID in the AndroidManifest.xml:
+    // https://developers.google.com/admob/android/quick-start#update_your_androidmanifestxml
+    implementation 'com.google.android.gms:play-services-ads:16.0.0'
 }
 ```
 
@@ -47,19 +52,19 @@ dependencies {
 Add the following to your module's build.gradle under 'dependencies':
 ```
 dependencies {
-  compile fileTree(dir: 'libs', include: ['*.jar'])
-  /** Any other dependencies here */
+    compile fileTree(dir: 'libs', include: ['*.jar'])
+    /** Any other dependencies here */
 }
 ```
 And the following in your module's build.gradle under 'android':
 ```
 android {
-  /** Any other configurations here */
-  sourceSets {
-    main {
-      jniLibs.srcDirs = ['libs']
+    /** Any other configurations here */
+    sourceSets {
+        main {
+            jniLibs.srcDirs = ['libs']
+        }
     }
-  }
 }
 ```
 
