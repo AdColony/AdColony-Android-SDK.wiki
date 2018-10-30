@@ -52,7 +52,7 @@ dependencies {
 Add the following to your module's build.gradle under 'dependencies':
 ```
 dependencies {
-    compile fileTree(dir: 'libs', include: ['*.jar'])
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
     /** Any other dependencies here */
 }
 ```
