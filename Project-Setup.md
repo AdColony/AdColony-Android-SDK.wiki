@@ -34,8 +34,8 @@ dependencies {
     /** 
      * Any other dependencies your module has are placed in this dependency configuration
      */
-    implementation 'androidx.appcompat:appcompat:1.0.0'
-    implementation 'com.adcolony:sdk:3.3.5'
+    implementation 'androidx.appcompat:appcompat:1.0.1'
+    implementation 'com.adcolony:sdk:3.3.6'
     // 16.0.0 is the latest version of the ads API supported by AdColony.
     // Attempting to use version 17.0.0 leads to a crash
     // because we cannot set the AdMob App ID in the AndroidManifest.xml:
@@ -91,9 +91,6 @@ You can do this by pasting the following lines before the \<application...> tag:
 Next, copy and paste the following activity definitions within your application tag:
 ```xml
 <activity android:name="com.adcolony.sdk.AdColonyInterstitialActivity"
-android:configChanges="keyboardHidden|orientation|screenSize"
-android:hardwareAccelerated="true"/>
-<activity android:name="com.adcolony.sdk.AdColonyAdViewActivity"
 android:configChanges="keyboardHidden|orientation|screenSize"
 android:hardwareAccelerated="true"/>
 ```
