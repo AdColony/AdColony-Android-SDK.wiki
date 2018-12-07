@@ -35,7 +35,7 @@ dependencies {
      * Any other dependencies your module has are placed in this dependency configuration
      */
     implementation 'androidx.appcompat:appcompat:1.0.1'
-    implementation 'com.adcolony:sdk:3.3.6'
+    implementation 'com.adcolony:sdk:3.3.7'
     implementation 'com.google.android.gms:play-services-ads-identifier:16.0.0'
 }
 ```
@@ -44,26 +44,13 @@ dependencies {
 
 1. Download our SDK distribution from [here](https://github.com/AdColony/AdColony-Android-SDK-3/tree/master/Library). <br>
 2. Place adcolony.jar into your project's "libs" folder.
-3. Place the armeabi, armeabi-v7a, arm64-v8a, x86_64, and x86 folders into your project's "libs" folder as necessary.
-Add the following to your module's build.gradle under 'dependencies':
+3. Add the following to your module's build.gradle under 'dependencies':
 ```
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
     /** Any other dependencies here */
 }
 ```
-And the following in your module's build.gradle under 'android':
-```
-android {
-    /** Any other configurations here */
-    sourceSets {
-        main {
-            jniLibs.srcDirs = ['libs']
-        }
-    }
-}
-```
-
 ## Step 2: Edit Manifest ##
 
 Set the following 4 permissions in your project's "AndroidManifest.xml":<br><br>
@@ -112,11 +99,6 @@ Add the following to your ProGuard configuration:<br>
 -keepclassmembers class * { 
     @android.webkit.JavascriptInterface <methods>; 
 }
-
-# Keep ADCNative class members unobfuscated
--keepclassmembers class com.adcolony.sdk.ADCNative** {
-    *;
- }
 ```
 If you are using Eclipse, please make note of [this setup page](https://developers.google.com/android/guides/setup#Proguard) for Google Play Services ProGuard information.
 We make protected use of Activity's Multi-Window APIs at runtime, so if your application targets below API level 24 you'll need to add the following to your configuration:<br>
