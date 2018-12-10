@@ -52,18 +52,24 @@ dependencies {
 }
 ```
 ## Step 2: Edit Manifest ##
-
-Set the following 4 permissions in your project's "AndroidManifest.xml":<br><br>
-1. INTERNET<br>
-2. ACCESS_NETWORK_STATE<br>
-3. WRITE_EXTERNAL_STORAGE (optional)<br>
+1. In order to take full advantage of our ad inventory on Android Pie devices with the targetSdkVersion set to 28 or higher in your build.gradle, you should set the usesCleartextTraffic attribute in your application tag to true. This is to ensure those devices continue receiving ads with http asset URLs ([Opt out of cleartext traffic](https://developer.android.com/training/articles/security-config#CleartextTrafficPermitted) mentions that cleartext support is disabled by default starting with Android Pie):
+```xml
+<application
+    ...
+    android:usesCleartextTraffic="true">
+    ...
+</application>
+```
+2. Set the following permissions in your project's "AndroidManifest.xml":<br>
+* INTERNET<br>
+* ACCESS_NETWORK_STATE<br>
+* WRITE_EXTERNAL_STORAGE (optional)<br>
    This permission is used for certain ads that allow the user to save a screenshot to their phone. 
    Note that with this permission on devices running Android 6.0 (API 23) or higher, this permission must 
    be requested from the user. See [Requesting Permissions](https://developer.android.com/guide/topics/permissions/requesting.html) for more details. <br>
-4. VIBRATE (optional)<br>
+* VIBRATE (optional)<br>
    This permission is used for certain ads that vibrate during play. This is a normal level permission, so 
    this permission just needs to be defined in the manifest to enable this ad feature.
-
 You can do this by pasting the following lines before the \<application...> tag:
 ```xml
 <uses-permission android:name="android.permission.INTERNET" />
@@ -71,19 +77,11 @@ You can do this by pasting the following lines before the \<application...> tag:
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /> 
 <uses-permission android:name="android.permission.VIBRATE" />
 ```
-Next, copy and paste the following activity definitions within your application tag:
+3. Next, copy and paste the following activity definitions within your application tag:
 ```xml
 <activity android:name="com.adcolony.sdk.AdColonyInterstitialActivity"
 android:configChanges="keyboardHidden|orientation|screenSize"
 android:hardwareAccelerated="true"/>
-```
-**_NOTE:_** In order to take full advantage of our ad inventory on Android Pie devices with the targetSdkVersion set to 28 or higher in your build.gradle, you should set the usesCleartextTraffic attribute in your application tag to true. This is to ensure those devices continue receiving ads with http asset URLs ([Opt out of cleartext traffic](https://developer.android.com/training/articles/security-config#CleartextTrafficPermitted) mentions that cleartext support is disabled by default starting with Android Pie):
-```xml
-<application
-    ...
-    android:usesCleartextTraffic="true">
-    ...
-</application>
 ```
 
 ## Step 3: Add Google Play Services Ads Library ##
