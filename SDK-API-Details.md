@@ -3,6 +3,7 @@
 * [[Showing Rewarded Interstitial Ads]]
 * [[GDPR]]
 * SDK API Details
+* [[Publisher Reporting API]]
 
 ---
 
