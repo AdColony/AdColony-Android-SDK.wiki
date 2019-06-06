@@ -3,4 +3,4 @@
 * [[Showing Interstitial Ads]]
 * [[Showing Rewarded Interstitial Ads]]
 * [[GDPR]]
-* [[API Details]]
+* [[SDK API Details]]
