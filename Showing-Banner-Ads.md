@@ -29,7 +29,7 @@ Replace APP_ID and ZONE_IDS with your app and zone ids gathered from the [AdColo
 ## Step 2: Request and Display a Banner Ad ##
 Next, create an AdColonyAdViewListener, choose an ad size and request an ad.
 ```java
-AdColonyAdViewListener = new AdColonyAdViewListener() {
+AdColonyAdViewListener listener = new AdColonyAdViewListener() {
     @Override
     public void onRequestFilled(AdColonyAdView ad) {
         /** Add this ad object to whatever layout you have set up for this placement */
