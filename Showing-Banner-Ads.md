@@ -40,7 +40,7 @@ AdColony.requestAdView(ZONE_ID, listener, AdColonyAdSize.BANNER);
 ```
 
 ## Step 3: Destroy the Banner Ad ##
-Lastly, when you have removed the view from your layout and are no longer planning on making use of it, call destroy() such that we can destroy the view and clean up any internal references.
+Lastly, when you have removed the view from your layout and are no longer planning on making use of it, call destroy() so that we can destroy the view and clean up any internal references.
 ```java
 ad.destroy();
 ```
