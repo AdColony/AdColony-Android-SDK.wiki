@@ -36,7 +36,7 @@ dependencies {
      * Any other dependencies your module has are placed in this dependency configuration
      */
     implementation 'androidx.appcompat:appcompat:1.0.2'
-    implementation 'com.adcolony:sdk:3.3.11'
+    implementation 'com.adcolony:sdk:4.1.0'
     implementation 'com.google.android.gms:play-services-ads-identifier:16.0.0'
 }
 ```
@@ -81,6 +81,9 @@ You can do this by pasting the following lines before the \<application...> tag:
 3. Next, copy and paste the following activity definitions within your application tag:
 ```xml
 <activity android:name="com.adcolony.sdk.AdColonyInterstitialActivity"
+android:configChanges="keyboardHidden|orientation|screenSize"
+android:hardwareAccelerated="true"/>
+<activity android:name="com.adcolony.sdk.AdColonyAdViewActivity"
 android:configChanges="keyboardHidden|orientation|screenSize"
 android:hardwareAccelerated="true"/>
 ```
