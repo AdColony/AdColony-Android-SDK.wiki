@@ -44,7 +44,7 @@ dependencies {
 
 ### Option 2: Manually: ###
 
-1. Download our SDK distribution from [here](https://github.com/AdColony/AdColony-Android-SDK-3/tree/master/Library). <br>
+1. Download our SDK distribution from [here](https://github.com/AdColony/AdColony-Android-SDK/tree/master/Library). <br>
 2. Place adcolony.jar into your project's "libs" folder.
 3. Add the following to your module's build.gradle under 'dependencies':
 ```
