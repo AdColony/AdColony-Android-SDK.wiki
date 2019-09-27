@@ -83,9 +83,11 @@ You can do this by pasting the following lines before the \<application...> tag:
 ```xml
 <activity android:name="com.adcolony.sdk.AdColonyInterstitialActivity"
 android:configChanges="keyboardHidden|orientation|screenSize"
+android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
 android:hardwareAccelerated="true"/>
 <activity android:name="com.adcolony.sdk.AdColonyAdViewActivity"
 android:configChanges="keyboardHidden|orientation|screenSize"
+android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
 android:hardwareAccelerated="true"/>
 ```
 
