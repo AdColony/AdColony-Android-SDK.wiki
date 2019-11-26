@@ -54,11 +54,11 @@ dependencies {
 }
 ```
 ## Step 2: Edit Manifest ##
-1. In order to take full advantage of our ad inventory on Android Pie devices with the targetSdkVersion set to 28 or higher in your build.gradle, you should set the usesCleartextTraffic attribute in your application tag to true. This is to ensure those devices continue receiving ads with http asset URLs ([Opt out of cleartext traffic](https://developer.android.com/training/articles/security-config#CleartextTrafficPermitted) mentions that cleartext support is disabled by default starting with Android Pie):
+1. In order to take full advantage of our ad inventory on Android Pie devices with the targetSdkVersion set to 28 or higher in your build.gradle, you should point to a network security config file where the usesCleartextTraffic attribute is set to true. This is to ensure those devices continue receiving ads with http asset URLs ([Opt out of cleartext traffic](https://developer.android.com/training/articles/security-config#CleartextTrafficPermitted) mentions that cleartext support is disabled by default starting with Android Pie):
 ```xml
 <application
     ...
-    android:usesCleartextTraffic="true">
+    android:networkSecurityConfig="@xml/network_security_config">
     ...
 </application>
 ```
