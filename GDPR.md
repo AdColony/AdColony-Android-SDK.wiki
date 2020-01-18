@@ -12,7 +12,7 @@ This documentation is provided for compliance with the European Union's General 
 
 ## Passing Consent via AdColonyAppOptions ##
 
-In the iOS SDK v3.3.4, we added explicit methods to our AdColonyAppOptions API for GDPR compliance. We require the GDPR consent string to have one of the following:
+In the Android SDK v3.3.4, we added explicit methods to our AdColonyAppOptions API for GDPR compliance. We require the GDPR consent string to have one of the following:
 
 ### The IAB Consent String ### 
 For optimal fill rate we highly recommend using the IAB consent string to pass consent. More information on the IAB consent string can be found [here](https://github.com/InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework/blob/master/Consent%20string%20and%20vendor%20list%20formats%20v1.1%20Final.md#Consent-string-and-vendor-list-format).
