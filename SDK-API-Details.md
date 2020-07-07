@@ -2,7 +2,7 @@
 * [[Showing Interstitial Ads]]
 * [[Showing Rewarded Interstitial Ads]]
 * [[Showing Banner Ads]]
-* [[GDPR]]
+* [[Privacy Laws]]
 * SDK API Details
 * [[Publisher Reporting API]]
 
