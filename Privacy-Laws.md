@@ -80,7 +80,6 @@ String consent = "1";
 // If it's set to true, the user is subject to the CCPA. Note that IAB US Privacy String has information embedded into the string to 
 // indicate whether CCPA is applicable. In the event of conflicting signals between the IAB US Privacy String and setPrivacyFrameworkRequired(), 
 // we will interpret as CCPA being applicable.
-
 AdColonyAppOptions options = new AdColonyAppOptions()
     .setPrivacyFrameworkRequired(AdColonyAppOptions.CCPA, true)
     .setPrivacyConsentString(AdColonyAppOptions.CCPA, consent); 
