@@ -55,7 +55,7 @@ AdColony.configure(activity, options, APP_ID, ZONE_ID);
 This documentation is provided for compliance with the California Consumer Privacy Act (CCPA). In order to pass CCPA opt-outs from your users, you should make use of the APIs discussed below to inform AdColony and all downstream consumers of this information. Please see our [CCPA FAQ](https://www.adcolony.com/consumer-privacy/) for more information.
 
 ### Passing Opt-outs ###
-In the Android SDK v4.2, we added explicit methods to our AdColonyAppOptions API for additional support in CCPA compliance. 
+In the Android SDK v4.2, we added generic privacy methods to our AdColonyAppOptions API for additional support in CCPA compliance. 
 To successfully pass us an opt-out signal, the publisher will need to provide AdColony a signal to indicate whether CCPA legislation is applicable to the user in addition to the actual consent value.
 
 We require the CCPA consent string to have one of the following:
@@ -83,6 +83,26 @@ String consent = "1";
 AdColonyAppOptions options = new AdColonyAppOptions()
     .setPrivacyFrameworkRequired(AdColonyAppOptions.CCPA, true)
     .setPrivacyConsentString(AdColonyAppOptions.CCPA, consent); 
+
+// Pass options object to AdColony in configure call, or later in the session via
+// AdColony.setAppOptions().
+AdColony.configure(activity, options, APP_ID, ZONE_ID);
+```
+
+## COPPA ##
+This documentation is provided for additional compliance with the Children’s Online Privacy Protection Act (COPPA). Publishers may designate all inventory within their applications as being child-directed or as COPPA-applicable though our UI. 
+Publishers who have knowledge of specific individuals as being COPPA-applicable should make use of the API discussed below to inform AdColony and all downstream consumers of this information.
+Please see our [privacy policy](https://www.adcolony.com/privacy-policy/) for more information regarding AdColony and COPPA.
+
+### Passing Consent ###
+In the Android SDK v4.2, we added generic privacy methods to our AdColonyAppOptions API to designate specific users as being COPPA-applicable.
+
+#### Code Example ####
+```java
+// The value passed via setPrivacyFrameworkRequired() will determine whether COPPA is applicable for the user.
+// If it's set to true, AdColony will behave with the understanding COPPA is applicable for the user.
+AdColonyAppOptions options = new AdColonyAppOptions()
+    .setPrivacyFrameworkRequired(AdColonyAppOptions.COPPA, true);
 
 // Pass options object to AdColony in configure call, or later in the session via
 // AdColony.setAppOptions().
