@@ -17,7 +17,7 @@ This documentation is provided for compliance with the European Union's General 
 ### Passing Consent ###
 In the Android SDK v4.2, we've modified the existing methods available to our AdColonyAppOptions API for additional support in GDPR compliance. We’ve also added support for version 2.0 of the IAB Transparency and Consent Framework (TCF). 
 
-To successfully pass us a consent signal, publisher will need to provide AdColony a signal to indicate whether GDPR legislation is applicable to the user in addition to the actual consent value.
+To successfully pass us a consent signal, the publisher will need to provide AdColony a signal to indicate whether GDPR legislation is applicable to the user in addition to the actual consent value.
 
 We require the GDPR consent string to have one of the following:
 
@@ -40,11 +40,47 @@ A value of "1" implies the user has given consent to store and process personal 
 // and process personal information. This value may be either O, 1, or an IAB consent string.
 String consent = "1";
 
-// The value passed via setGDPRRequired() will determine the GDPR requirement of 
+// The value passed via setPrivacyFrameworkRequired() will determine the GDPR requirement of 
 // the user. If it's set to true, the user is subject to the GDPR laws.
 AdColonyAppOptions options = new AdColonyAppOptions()
     .setPrivacyFrameworkRequired(AdColonyAppOptions.GDPR, true)
     .setPrivacyConsentString(AdColonyAppOptions.GDPR, consent);
+
+// Pass options object to AdColony in configure call, or later in the session via
+// AdColony.setAppOptions().
+AdColony.configure(activity, options, APP_ID, ZONE_ID);
+```
+
+## CCPA ##
+This documentation is provided for compliance with the California Consumer Privacy Act (CCPA). In order to pass CCPA opt-outs from your users, you should make use of the APIs discussed below to inform AdColony and all downstream consumers of this information. Please see our [CCPA FAQ](https://www.adcolony.com/consumer-privacy/) for more information.
+
+### Passing Opt-outs ###
+In the Android SDK v4.2, we added explicit methods to our AdColonyAppOptions API for additional support in CCPA compliance. 
+To successfully pass us an opt-out signal, the publisher will need to provide AdColony a signal to indicate whether CCPA legislation is applicable to the user in addition to the actual consent value.
+
+We require the CCPA consent string to have one of the following:
+
+#### The IAB (CCPA) US Privacy String (passed via AdColonyAppOptions API) ####
+More information on the IAB US Privacy String can be found [here](https://github.com/InteractiveAdvertisingBureau/USPrivacy/blob/master/CCPA/US%20Privacy%20String.md#us-privacy-string-format).
+
+#### The IAB (CCPA) US Privacy String (passed via SharedPreferences) ####
+Similarly to GDPR, it is recommended storing the IAB (CCPA) US Privacy String in SharedPreferences. Our Android SDK v4.2 will check SharedPreferences for the presence of this String, and will ingest it if found. 
+
+More information can be found [here](https://github.com/InteractiveAdvertisingBureau/USPrivacy/blob/master/CCPA/USP%20API.md#in-app-support).
+
+#### A value of "1" or "0" ####
+A value of "1" implies the user has not opted-out to the sale of their data, as defined by the CCPA, and AdColony should continue with our standard processing of user information. A value of "0" means the user has opted-out to the sale of their data.
+
+#### Code Example ####
+```java
+// Your user's consent String. In this case, the user has not opted-out to the sale of their information.
+String consent = "1";
+
+// The value passed via setPrivacyFrameworkRequired() will indicate to AdColony whether CCPA is applicable legislation for the user. If it's set to true, the user is subject to the CCPA. Note that IAB US Privacy String has information embedded into the string to indicate whether CCPA is applicable. In the event of conflicting signals between the IAB US Privacy String and setPrivacyFrameworkRequired(), we will interpret as CCPA being applicable.
+
+AdColonyAppOptions options = new AdColonyAppOptions()
+    .setPrivacyFrameworkRequired(AdColonyAppOptions.CCPA, true)
+    .setPrivacyConsentString(AdColonyAppOptions.CCPA, consent); 
 
 // Pass options object to AdColony in configure call, or later in the session via
 // AdColony.setAppOptions().
