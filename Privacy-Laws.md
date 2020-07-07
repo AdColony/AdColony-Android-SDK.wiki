@@ -76,7 +76,10 @@ A value of "1" implies the user has not opted-out to the sale of their data, as 
 // Your user's consent String. In this case, the user has not opted-out to the sale of their information.
 String consent = "1";
 
-// The value passed via setPrivacyFrameworkRequired() will indicate to AdColony whether CCPA is applicable legislation for the user. If it's set to true, the user is subject to the CCPA. Note that IAB US Privacy String has information embedded into the string to indicate whether CCPA is applicable. In the event of conflicting signals between the IAB US Privacy String and setPrivacyFrameworkRequired(), we will interpret as CCPA being applicable.
+// The value passed via setPrivacyFrameworkRequired() will indicate to AdColony whether CCPA is applicable legislation for the user. 
+// If it's set to true, the user is subject to the CCPA. Note that IAB US Privacy String has information embedded into the string to 
+// indicate whether CCPA is applicable. In the event of conflicting signals between the IAB US Privacy String and setPrivacyFrameworkRequired(), 
+// we will interpret as CCPA being applicable.
 
 AdColonyAppOptions options = new AdColonyAppOptions()
     .setPrivacyFrameworkRequired(AdColonyAppOptions.CCPA, true)
