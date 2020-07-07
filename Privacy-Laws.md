@@ -22,7 +22,7 @@ To successfully pass us a consent signal, the publisher will need to provide AdC
 We require the GDPR consent string to have one of the following:
 
 #### The IAB Consent String (passed via AdColonyAppOptions API) ####
-For optimal fill rate we recommend using an IAB consent string to pass consent. More information about the most recent version of the IAB consent string (TCF v.2.0) can be found here.
+For optimal fill rate we recommend using an IAB consent string to pass consent. More information about the most recent version of the IAB consent string (TCF v.2.0) can be found [here](https://github.com/InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework/blob/master/TCFv2/IAB%20Tech%20Lab%20-%20Consent%20string%20and%20vendor%20list%20formats%20v2.md#creating-a-tc-string).
 
 AdColony supports ingestion of the IAB TCF v1.1 and TCF v2.0 versions of the consent string to our AdColonyAppOptions API.
 
