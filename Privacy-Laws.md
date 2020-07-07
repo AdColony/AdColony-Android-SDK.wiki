@@ -8,31 +8,43 @@
 
 ---
 
-This documentation is provided for compliance with the European Union's General Data Protection Regulation (GDPR). If you are collecting consent from your users, you can make use of APIs discussed below to inform AdColony and all downstream consumers of this information. Please see our [GDPR FAQ](https://www.adcolony.com/gdpr/) for more information.
+This documentation is provided for compliance with various privacy laws. If you are collecting consent from your users, you can make use of APIs discussed below to inform AdColony and all downstream consumers of this information.
 
-## Passing Consent via AdColonyAppOptions ##
+## GDPR ##
 
-In the Android SDK v3.3.4, we added explicit methods to our AdColonyAppOptions API for GDPR compliance. We require the GDPR consent string to have one of the following:
+This documentation is provided for compliance with the European Union's General Data Protection Regulation (GDPR). In order to pass GDPR consent from your users, you should make use of the APIs and methods discussed below to inform AdColony and all downstream consumers of this information. Please see our GDPR FAQ for more information.
 
-### The IAB Consent String ### 
-For optimal fill rate we highly recommend using the IAB consent string to pass consent. More information on the IAB consent string can be found [here](https://github.com/InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework/blob/master/Consent%20string%20and%20vendor%20list%20formats%20v1.1%20Final.md#Consent-string-and-vendor-list-format).
+### Passing Consent ###
+In the Android SDK v4.2, we've modified the existing methods available to our AdColonyAppOptions API for additional support in GDPR compliance. We’ve also added support for version 2.0 of the IAB Transparency and Consent Framework (TCF). 
 
+To successfully pass us a consent signal, publisher will need to provide AdColony a signal to indicate whether GDPR legislation is applicable to the user in addition to the actual consent value.
 
-### A value of "1" or "0" ###
+We require the GDPR consent string to have one of the following:
 
-A value of "1" implies the user has given consent to store and process personal information and a value of "0" means the user has declined consent. Please note that this is not compliant with IAB standards and may reduce your ad fill rate.
+#### The IAB Consent String (passed via AdColonyAppOptions API) ####
+For optimal fill rate we recommend using an IAB consent string to pass consent. More information about the most recent version of the IAB consent string (TCF v.2.0) can be found here.
 
-### Code Example ###
+AdColony supports ingestion of the IAB TCF v1.1 and TCF v2.0 versions of the consent string to our AdColonyAppOptions API.
+
+#### The IAB Consent String (passed via SharedPreferences) ####
+IAB TCF v2.0 specifications recommend storing the IAB consent string to SharedPreferences for in-app Android environments after consent has been gathered. Our Android SDK v4.2 will check SharedPreferences for the presence of an IAB TCF v2.0, and will ingest the string if found.
+
+More information on IAB requirements for storing and accessing consent strings via  SharedPreferences can be found [here](https://github.com/InteractiveAdvertisingBureau/GDPR-Transparency-and-Consent-Framework/blob/master/TCFv2/IAB%20Tech%20Lab%20-%20CMP%20API%20v2.md#in-app-details).
+
+#### A value of "1" or "0" ####
+A value of "1" implies the user has given consent to store and process personal information and a value of "0" means the user has declined consent. Please note that this is not compliant with IAB standards and may reduce your ad fill rate for demand providers which accept IAB consent signals exclusively.
+
+#### Code Example ####
 ```java
 // Your user's consent String. In this case, the user has given consent to store
-// and process personal information.
+// and process personal information. This value may be either O, 1, or an IAB consent string.
 String consent = "1";
 
 // The value passed via setGDPRRequired() will determine the GDPR requirement of 
 // the user. If it's set to true, the user is subject to the GDPR laws.
 AdColonyAppOptions options = new AdColonyAppOptions()
-    .setGDPRConsentString(consent)
-    .setGDPRRequired(true); 
+    .setPrivacyFrameworkRequired(AdColonyAppOptions.GDPR, true)
+    .setPrivacyConsentString(AdColonyAppOptions.GDPR, consent);
 
 // Pass options object to AdColony in configure call, or later in the session via
 // AdColony.setAppOptions().
