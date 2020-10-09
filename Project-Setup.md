@@ -36,7 +36,7 @@ dependencies {
     /** 
      * Any other dependencies your module has are placed in this dependency configuration
      */
-    implementation 'com.adcolony:sdk:4.2.4'
+    implementation 'com.adcolony:sdk:4.3.0'
     implementation 'com.google.android.gms:play-services-ads-identifier:17.0.0'
 }
 ```
