@@ -24,7 +24,7 @@ protected void onCreate(Bundle bundle) {
   ...
 }
 ```
-Replace APP_ID and ZONE_IDS with your app and zone ids gathered from the [AdColony Dashboard](http://clients.adcolony.com) (please refer to "[Setting up Apps and Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones)" for help).<br>
+Replace APP_ID and ZONE_IDS with your app and zone ids gathered from the [AdColony Dashboard](http://clients.adcolony.com) (please refer to "[Publisher Apps & Zones Setup](https://support.adcolony.com/helpdesk/web-dashboard-publisher-apps-zones-setup)" for help).<br>
 
 ## Step 2: Request and Display a Banner Ad ##
 Next, create an AdColonyAdViewListener, choose an ad size and request an ad.
