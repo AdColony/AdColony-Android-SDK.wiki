@@ -40,6 +40,7 @@ dependencies {
     implementation 'com.google.android.gms:play-services-ads-identifier:17.0.0'
 }
 ```
+Go to step 5. Steps 2-4 are only required when using manual setup.
 
 ### Option 2: Manually: ###
 
@@ -113,4 +114,4 @@ We make protected use of Activity's Multi-Window APIs at runtime, so if your app
 
 ## Step 5: Gather Information From Your AdColony Account ##
 
-Log in to the AdColony [Dashboard](http://clients.adcolony.com) and create an app and desired zones on the website by following the instructions provided there (please refer to "[Setting up Apps and Zones](http://support.adcolony.com/customer/portal/articles/761987-setting-up-apps-zones)" for help). Then retrieve your app ID and your corresponding zone IDs for integration (see [[Showing Interstitial Ads]]).
+Log in to the AdColony [Dashboard](http://clients.adcolony.com) and create an app and desired zones on the website by following the instructions provided there (please refer to "[Publisher Apps & Zones Setup](https://support.adcolony.com/helpdesk/web-dashboard-publisher-apps-zones-setup)" for help). Then retrieve your app ID and your corresponding zone IDs for integration (see [[Showing Interstitial Ads]]).
