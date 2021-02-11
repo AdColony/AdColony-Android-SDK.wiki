@@ -13,8 +13,15 @@ There are a few quick steps that must be taken prior to integrating AdColony ads
 ## Step 1: Installation ##
 
 ### Option 1: Via Gradle: ###
-
-Add the following lines to your 'dependencies' configuration within your module's build.gradle:
+Note: due to the deprecation and eventual shutdown of Bintray/JCenter, we have moved to Maven Central. Only SDK Versions 4.4.1 and above will be available there.
+1. Add Maven Central to your top level build.gradle's 'repositories' block:
+```
+repositories {
+        google()
+        mavenCentral()
+    }
+```
+2. Add the following lines to your 'dependencies' configuration within your module's build.gradle:
 ```
 dependencies {
     /** 
