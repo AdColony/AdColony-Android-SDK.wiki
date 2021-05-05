@@ -45,15 +45,7 @@ dependencies {
 }
 ```
 ## Step 2: Edit Manifest ##
-1. In order to take full advantage of our ad inventory on Android Pie devices with the targetSdkVersion set to 28 or higher in your build.gradle, you should point to a network security config file where the usesCleartextTraffic attribute is set to true. This is to ensure those devices continue receiving ads with http asset URLs ([Opt out of cleartext traffic](https://developer.android.com/training/articles/security-config#CleartextTrafficPermitted) mentions that cleartext support is disabled by default starting with Android Pie):
-```xml
-<application
-    ...
-    android:networkSecurityConfig="@xml/network_security_config">
-    ...
-</application>
-```
-2. Set the following permissions in your project's "AndroidManifest.xml":<br>
+1. Set the following permissions in your project's "AndroidManifest.xml":<br>
 * INTERNET<br>
 * ACCESS_NETWORK_STATE<br>
 * WRITE_EXTERNAL_STORAGE (optional)<br>
@@ -70,7 +62,7 @@ You can do this by pasting the following lines before the \<application...> tag:
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /> 
 <uses-permission android:name="android.permission.VIBRATE" />
 ```
-3. Next, copy and paste the following activity definitions within your application tag:
+2. Next, copy and paste the following activity definitions within your application tag:
 ```xml
 <activity android:name="com.adcolony.sdk.AdColonyInterstitialActivity"
 android:configChanges="keyboardHidden|orientation|screenSize"
