@@ -48,17 +48,12 @@ dependencies {
 1. Set the following permissions in your project's "AndroidManifest.xml":<br>
 * INTERNET<br>
 * ACCESS_NETWORK_STATE<br>
-* WRITE_EXTERNAL_STORAGE (optional)<br>
-   This permission is used for certain ads that allow the user to save a screenshot to their phone. 
-   Note that with this permission on devices running Android 6.0 (API 23) or higher, this permission must 
-   be requested from the user. See [Requesting Permissions](https://developer.android.com/guide/topics/permissions/requesting.html) for more details. <br>
 * VIBRATE (optional)<br>
    This permission is used for certain ads that vibrate during play. This is a normal level permission, so 
    this permission just needs to be defined in the manifest to enable this ad feature.
 You can do this by pasting the following lines before the \<application...> tag:
 ```xml
 <uses-permission android:name="android.permission.INTERNET" />
-<uses-permission android:name="android.permission.WRITE_EXTERNAL_STORAGE" /> 
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /> 
 <uses-permission android:name="android.permission.VIBRATE" />
 ```
