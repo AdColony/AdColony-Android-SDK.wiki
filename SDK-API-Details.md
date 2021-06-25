@@ -8,4 +8,4 @@
 
 ---
 
-For full details on our API, please take a look at our [Javadoc.](https://adcolony-www-common.s3.amazonaws.com/Javadoc/4.5.2/index.html)
+For full details on our API, please take a look at our [Javadoc.](https://adcolony-www-common.s3.amazonaws.com/Javadoc/4.5.0/index.html)
