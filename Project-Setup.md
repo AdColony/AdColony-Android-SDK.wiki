@@ -68,6 +68,15 @@ android:configChanges="keyboardHidden|orientation|screenSize"
 android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen"
 android:hardwareAccelerated="true"/>
 ```
+3. Lastly, add the following queries tag at the top level, or add the packages within to your own if it already exists:
+```xml
+<queries>
+    <package android:name="com.android.vending" />
+    <package android:name="com.amazon.venezia" />
+    <package android:name="com.sec.android.app.samsungapps" />
+    <package android:name="com.huawei.appmarket" />
+</queries>
+```
 
 ## Step 3: Add Google Play Services Ads Library ##
 
