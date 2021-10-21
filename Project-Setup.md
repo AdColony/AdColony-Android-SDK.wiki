@@ -48,6 +48,7 @@ dependencies {
 1. Set the following permissions in your project's "AndroidManifest.xml":<br>
 * INTERNET<br>
 * ACCESS_NETWORK_STATE<br>
+* AD_ID
 * VIBRATE (optional)<br>
    This permission is used for certain ads that vibrate during play. This is a normal level permission, so 
    this permission just needs to be defined in the manifest to enable this ad feature.
@@ -56,6 +57,7 @@ You can do this by pasting the following lines before the \<application...> tag:
 <uses-permission android:name="android.permission.INTERNET" />
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" /> 
 <uses-permission android:name="android.permission.VIBRATE" />
+<uses-permission android:name="com.google.android.gms.permission.AD_ID"/>
 ```
 2. Next, copy and paste the following activity definitions within your application tag:
 ```xml
