@@ -27,7 +27,7 @@ dependencies {
     /** 
      * Any other dependencies your module has are placed in this dependency configuration
      */
-    implementation 'com.adcolony:sdk:4.6.5'
+    implementation 'com.adcolony:sdk:4.7.0'
     implementation 'com.google.android.gms:play-services-ads-identifier:17.0.0'
 }
 ```
@@ -41,6 +41,8 @@ Go to step 5. Steps 2-4 are only required when using manual setup.
 ```
 dependencies {
     implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation 'com.google.android.gms:play-services-appset:16.0.0'
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.5.31'
     /** Any other dependencies here */
 }
 ```

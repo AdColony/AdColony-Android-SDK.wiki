@@ -35,7 +35,7 @@ If you would like to set a custom user id to be passed to your server for reward
 AdColonyAppOptions appOptions = new AdColonyAppOptions().setUserID("userid");
 
 /** Pass options with user id set with configure */
-AdColony.configure(this, appOptions, APP_ID, ZONE_ID);
+AdColony.configure(this, appOptions, APP_ID);
 ```
 
 If the user id changes at runtime (for example, if a new user logs in) you can update this information via the setAppOptions:

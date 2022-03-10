@@ -20,7 +20,7 @@ Next, in your Activity's onCreate method, call configure like so:
 @Override
 protected void onCreate(Bundle bundle) {
   super.onCreate(bundle);
-  AdColony.configure(this, APP_ID, ZONE_IDS);
+  AdColony.configure(this, APP_ID);
   ...
 }
 ```
