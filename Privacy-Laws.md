@@ -48,7 +48,7 @@ AdColonyAppOptions options = new AdColonyAppOptions()
 
 // Pass options object to AdColony in configure call, or later in the session via
 // AdColony.setAppOptions().
-AdColony.configure(activity, options, APP_ID, ZONE_ID);
+AdColony.configure(activity, options, APP_ID);
 ```
 
 ## CCPA ##
@@ -86,7 +86,7 @@ AdColonyAppOptions options = new AdColonyAppOptions()
 
 // Pass options object to AdColony in configure call, or later in the session via
 // AdColony.setAppOptions().
-AdColony.configure(activity, options, APP_ID, ZONE_ID);
+AdColony.configure(activity, options, APP_ID);
 ```
 
 ## COPPA ##
@@ -106,5 +106,24 @@ AdColonyAppOptions options = new AdColonyAppOptions()
 
 // Pass options object to AdColony in configure call, or later in the session via
 // AdColony.setAppOptions().
-AdColony.configure(activity, options, APP_ID, ZONE_ID);
+AdColony.configure(activity, options, APP_ID);
 ```
+
+
+## Google Designed For Families (DFF) / Families Policy ##
+If your app participates in Google's [Designed For Families](https://support.google.com/googleplay/android-developer/answer/9859555?hl=en) program, or otherwise needs to comply with the [Google Play Families Policy requirements](https://support.google.com/googleplay/android-developer/answer/9893335?hl=en&ref_topic=9877766), make use of the API below to enable DFF-compliance mode in the AdColony SDK. 
+
+### Enabling DFF-compliance mode ###
+In the Android SDK v4.7.1, we've added the following method to our AdColonyAppOptions API. **Make sure to set this app option before first initializing the AdColony SDK** to prevent access to the AAID.
+
+#### Code Example ####
+```java
+AdColonyAppOptions options = new AdColonyAppOptions()
+    .setIsChildDirectedApp(true);
+
+// Pass options object to AdColony in configure call, or later in the session via
+// AdColony.setAppOptions().
+AdColony.configure(activity, options, APP_ID);
+```
+
+If COPPA applies for your app, ensure that you also set COPPA-specific options [as described above](#coppa).
