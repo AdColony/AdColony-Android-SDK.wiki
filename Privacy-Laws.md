@@ -121,8 +121,8 @@ In the Android SDK v4.7.1, we've added the following method to our AdColonyAppOp
 AdColonyAppOptions options = new AdColonyAppOptions()
     .setIsChildDirectedApp(true);
 
-// Pass options object to AdColony in configure call, or later in the session via
-// AdColony.setAppOptions().
+// Options object MUST be passed to AdColony in first configure call to prevent
+// access to AAID
 AdColony.configure(activity, options, APP_ID);
 ```
 
